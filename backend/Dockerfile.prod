@@ -1,0 +1,35 @@
+# b.lumen backend, production image (Render, or any host that runs Docker).
+# Apache + PHP, the scheduler in the same container, no source mounts.
+FROM php:8.3-apache
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends unzip libicu-dev libpq-dev libzip-dev \
+    && docker-php-ext-install -j"$(nproc)" intl pdo_pgsql zip bcmath opcache \
+    && rm -rf /var/lib/apt/lists/* \
+    && a2enmod rewrite headers \
+    && mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
+
+COPY docker/apache.conf /etc/apache2/sites-available/000-default.conf
+COPY --from=composer:2.8 /usr/bin/composer /usr/bin/composer
+
+WORKDIR /var/www/html
+
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --no-interaction --no-scripts --no-autoloader --prefer-dist
+
+COPY . .
+RUN rm -f .env \
+    && composer dump-autoload --optimize --no-dev \
+    && php artisan filament:assets \
+    && chown -R www-data:www-data storage bootstrap/cache
+
+COPY docker/entrypoint.prod.sh /usr/local/bin/blumen-start
+RUN sed -i 's/\r$//' /usr/local/bin/blumen-start && chmod +x /usr/local/bin/blumen-start
+
+ENV APP_ENV=production \
+    APP_DEBUG=false \
+    LOG_CHANNEL=stderr \
+    PORT=10000
+
+EXPOSE 10000
+CMD ["blumen-start"]

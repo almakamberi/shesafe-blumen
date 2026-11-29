@@ -1,0 +1,36 @@
+# Render blueprint for the b.lumen backend (Laravel + Filament admin + API).
+# Free web service; the database is a free Neon Postgres (Render's free one is deleted after 30 days).
+# Setup steps: backend/README.md, "Put it online".
+services:
+  - type: web
+    name: blumen-backend
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile.prod
+    dockerContext: .
+    healthCheckPath: /up
+    autoDeploy: true
+    envVars:
+      - key: APP_KEY
+        generateValue: true
+      - key: APP_NAME
+        value: b.lumen
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        sync: false # paste Neon's connection string (postgresql://...?sslmode=require)
+      - key: DB_SSLMODE
+        value: require
+      - key: ADMIN_NAME
+        value: b.lumen team
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false # a new, strong password: not the local one from .env.example
+      - key: BLUMEN_DEMO_DATA
+        value: "false" # "true" fills an empty database with the synthetic demo data
+      - key: ALERT_EXPIRE_MINUTES
+        value: "60"
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
