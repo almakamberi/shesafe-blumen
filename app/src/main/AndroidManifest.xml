@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Silent haptic tick each second of the alert countdown. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
     <!-- Discreet by default: the launcher label and notifications never name the purpose. -->
     <application
         android:allowBackup="false"
