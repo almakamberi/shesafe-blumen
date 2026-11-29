@@ -23,7 +23,7 @@ class AuthController extends Controller
         $user = User::where('email', $data['email'])->first();
 
         if (! $user || ! Hash::check($data['password'], $user->password)) {
-            throw ValidationException::withMessages(['email' => 'Email or password is not right.']);
+            throw ValidationException::withMessages(['email' => __('Email or password is not right.')]);
         }
 
         return response()->json([

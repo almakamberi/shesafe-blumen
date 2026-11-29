@@ -15,7 +15,7 @@ class Admin extends Authenticatable implements FilamentUser
     /** @use HasFactory<AdminFactory> */
     use HasFactory, Notifiable;
 
-    protected $fillable = ['name', 'email', 'password'];
+    protected $fillable = ['name', 'email', 'password', 'locale'];
 
     protected $hidden = ['password', 'remember_token'];
 

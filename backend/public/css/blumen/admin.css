@@ -178,3 +178,9 @@ a.fi-wi-stats-overview-stat:hover { background: var(--bl-raised) !important; }
 .fi-input-wrp { box-shadow: inset 0 0 0 1px var(--bl-rule) !important; }
 .fi-input-wrp:focus-within { box-shadow: inset 0 0 0 1px var(--bl-ink) !important; }
 .fi-select-input { background: transparent !important; } .fi-select-input option { background: var(--bl-raised); color: var(--bl-ink); }
+
+/* Language links under the sign-in form: grey, the current one in white */
+.bl-language-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--bl-rule); font-size: 13px; line-height: 20px; }
+.bl-language-links a { color: var(--bl-ink-muted); text-decoration: none; padding: 6px 0; }
+.bl-language-links a:hover { color: var(--bl-ink); }
+.bl-language-links a[aria-current] { color: var(--bl-ink); font-weight: 600; }

@@ -28,7 +28,7 @@ class ListMentors extends ListRecords
             ->modifyQueryUsing(fn (Builder $query) => $query->where('vetting_status', $status));
 
         return [
-            'all' => Tab::make('All'),
+            'all' => Tab::make(__('All')),
             'pending' => $tab(VettingStatus::Pending)->badgeColor('warning'),
             'approved' => $tab(VettingStatus::Approved),
             'rejected' => $tab(VettingStatus::Rejected),

@@ -95,6 +95,23 @@ Free-plan limits to know:
 - Nothing written to the container's disk survives a restart; everything lives in Postgres.
 - Render deploys what is on GitHub (the `main` branch by default), so merge and push before deploying.
 
+## Languages
+
+The admin and the API speak English, Albanian (`sq`), Macedonian (`mk`, Cyrillic) and BCMS:
+one shared Latin, ijekavian text served for Bosnian (`bs`), Croatian (`hr`), Serbian (`sr_Latn`)
+and Montenegrin (`cnr`). English is the fallback.
+
+- **Switching:** the user menu (top right) lists every language in its own name; the choice is saved
+  on the admin (`admins.locale`). The sign-in page has the same links and otherwise follows the browser.
+- **API:** messages and validation errors follow the app's `Accept-Language` header.
+- **Our strings:** edit the table in `lang/translations.py`, then run `python lang/translations.py`
+  to rewrite `lang/*.json`. Code keeps English text in `__('…')`, and field, column and filter labels
+  are translated automatically. A test fails if any string is missing in a language.
+- **Validation:** `lang/{sq,mk,bs}/validation.php` cover the rules we use; hr, sr_Latn and cnr read `bs`.
+- **Filament's own strings** ship with Filament for sq, mk, bs, hr and sr_Latn; `cnr` uses `bs`.
+- Names, pseudonyms and other data are never translated.
+- The translations were written without a native-speaker review. Please have each one checked.
+
 ## Configuration
 
 - `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`: the admin login created by `db:seed`. The values in

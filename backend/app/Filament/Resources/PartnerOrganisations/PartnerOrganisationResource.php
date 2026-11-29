@@ -7,6 +7,7 @@ use App\Filament\Resources\PartnerOrganisations\Pages\CreatePartnerOrganisation;
 use App\Filament\Resources\PartnerOrganisations\Pages\EditPartnerOrganisation;
 use App\Filament\Resources\PartnerOrganisations\Pages\ListPartnerOrganisations;
 use App\Models\PartnerOrganisation;
+use App\Filament\AdminSection;
 use BackedEnum;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
@@ -30,20 +31,33 @@ class PartnerOrganisationResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingOffice2;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Mentoring';
+    protected static string|UnitEnum|null $navigationGroup = AdminSection::Mentoring;
 
     protected static ?int $navigationSort = 3;
 
-    protected static ?string $navigationLabel = 'Partners';
 
-    protected static ?string $modelLabel = 'partner organisation';
 
     protected static ?string $recordTitleAttribute = 'name';
+
+    public static function getModelLabel(): string
+    {
+        return __('partner organisation');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('partner organisations');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Partners');
+    }
 
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Organisation')->columns(2)->schema([
+            Section::make(__('Organisation'))->columns(2)->schema([
                 TextInput::make('name')->required()->maxLength(255),
                 Select::make('type')->options(PartnerType::class)->required()->default(PartnerType::Other),
                 TextInput::make('contact_email')->email(),

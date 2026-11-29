@@ -51,7 +51,7 @@ class AlertController extends Controller
         ]);
 
         if ($alert->status !== AlertStatus::Active) {
-            return response()->json(['message' => 'This alert has already ended.', ...$this->present($alert)], 409);
+            return response()->json(['message' => __('This alert has already ended.'), ...$this->present($alert)], 409);
         }
 
         // Counts only go up: phones report what they have seen so far.
@@ -89,7 +89,7 @@ class AlertController extends Controller
         abort_unless(
             $alert->controlTokenMatches($request->header('X-Alert-Token')),
             403,
-            'Only the phone that sent this alert can change it.',
+            __('Only the phone that sent this alert can change it.'),
         );
     }
 
