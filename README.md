@@ -52,6 +52,21 @@ adb shell am start -n com.blumen.app/.MainActivity --es tab mentors
 
 All people, mentors and circles in the app are synthetic demo data.
 
+### Alert log server (debug builds only)
+
+When an alert goes out, the app also reports it to the backend so the team sees it in the admin under **Alerts**: Active with phones reached and responders, then Ended (which deletes the stored location). This is only the team's log. The nearby alert never waits for the server, and if the server can't be reached the app retries quietly and shows nothing.
+
+With the backend running, add to `local.properties`:
+
+```properties
+# A seeded demo user (Users in the admin); the factory password is "password".
+blumen.demoEmail=demo.user123@example.test
+# Only for a real phone: the computer's Wi-Fi address. The emulator default is http://10.0.2.2:8080.
+blumen.apiBaseUrl=http://192.168.1.10:8080
+```
+
+Plain HTTP is allowed in debug builds only (`app/src/debug/res/xml/network_security_config.xml`). Release builds have no server address or sign-in yet, so they report nothing. The server copy uses the alert's own ID and a per-alert pseudonym, not her account. Without location permission the report uses a demo point in central Prishtina; to use the device's location for testing, run `adb shell pm grant com.blumen.app android.permission.ACCESS_FINE_LOCATION`.
+
 ## Run the admin dashboard
 
 You need Docker. The short version, from `backend/`:
@@ -76,7 +91,7 @@ The values in `backend/.env.example` are local test values. Set your own before 
 | Calculator disguise | Done: launcher icon and name swap, working calculator, PIN + = to open |
 | Helper alert (receiving side) | Next |
 | Nearby alerts over Bluetooth | Not started |
-| App ↔ backend API | Not connected yet; the app uses local demo data |
+| App ↔ backend API | Alerts are reported to the admin's alert log (debug builds, demo sign-in). Everything else still uses local demo data |
 | Admin dashboard | Done: users, mentors and vetting, sessions, partners, circles, alert log |
 
 Open decisions are tracked in [PRODUCT.md](PRODUCT.md). Among them:

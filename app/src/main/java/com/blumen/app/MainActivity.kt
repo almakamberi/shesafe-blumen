@@ -22,13 +22,16 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import com.blumen.app.net.AlertReporter
 import com.blumen.app.ui.AppState
 import com.blumen.app.ui.alert.AlertPhase
 import com.blumen.app.ui.alert.AlertState
@@ -87,6 +90,15 @@ private fun BlumenApp(demo: String? = null, startTab: String? = null) {
     }
     val alert = remember { AlertState() }
 
+    // The team's log copy of the alert follows the counts. AlertReporter never blocks or
+    // shows anything: the nearby alert does not wait for, or depend on, the server.
+    val alertId = alert.alertId
+    LaunchedEffect(alertId) {
+        if (alertId == null) return@LaunchedEffect
+        snapshotFlow { alert.reached to alert.responders.size }
+            .collect { (reached, responders) -> AlertReporter.counts(alertId, reached, responders) }
+    }
+
     // The alert flow takes the whole screen: no navigation bar, nothing else competing.
     // Surface sets white as the default text colour (Scaffold does this for the tabs).
     if (alert.phase != AlertPhase.None) {
@@ -95,10 +107,20 @@ private fun BlumenApp(demo: String? = null, startTab: String? = null) {
                 AlertPhase.Countdown -> CountdownScreen(
                     helpersNearby = base.helpersNearby,
                     checkPin = { app.checkPin(it) },
-                    onSend = { alert.send() },
+                    onSend = {
+                        alert.send()
+                        AlertReporter.sent(context, alert.alertId!!, alert.pseudonym, alert.reached)
+                    },
                     onCancelled = { alert.end() },
                 )
-                AlertPhase.Sent -> SentScreen(alert = alert, checkPin = { app.checkPin(it) }, onEnded = { alert.end() })
+                AlertPhase.Sent -> SentScreen(
+                    alert = alert,
+                    checkPin = { app.checkPin(it) },
+                    onEnded = {
+                        alert.alertId?.let(AlertReporter::ended)
+                        alert.end()
+                    },
+                )
                 AlertPhase.None -> Unit
             }
         }

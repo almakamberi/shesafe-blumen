@@ -13,6 +13,7 @@ object Prefs {
     private const val FILE = "blumen"
     private const val KEY_PIN_HASH = "pin_hash"
     private const val KEY_DISGUISE = "disguise"
+    private const val KEY_API_TOKEN = "api_token"
     private const val DEMO_PIN = "1234"
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(FILE, Context.MODE_PRIVATE)
@@ -31,6 +32,13 @@ object Prefs {
 
     fun setPin(ctx: Context, pin: String) {
         prefs(ctx).edit().putString(KEY_PIN_HASH, hash(pin)).apply()
+    }
+
+    /** The app user's sign-in token for the backend (Sanctum). Not the per-alert control token. */
+    fun apiToken(ctx: Context): String? = prefs(ctx).getString(KEY_API_TOKEN, null)
+
+    fun setApiToken(ctx: Context, token: String?) {
+        prefs(ctx).edit().apply { if (token == null) remove(KEY_API_TOKEN) else putString(KEY_API_TOKEN, token) }.apply()
     }
 
     fun disguised(ctx: Context) = prefs(ctx).getBoolean(KEY_DISGUISE, false)

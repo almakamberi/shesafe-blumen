@@ -10,6 +10,8 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import java.security.SecureRandom
+import java.util.UUID
 
 enum class AlertPhase { None, Countdown, Sent }
 
@@ -25,6 +27,18 @@ data class Responder(val pseudonym: String, val meters: Int, val coming: Boolean
  */
 class AlertState {
     var phase by mutableStateOf(AlertPhase.None)
+
+    /**
+     * The id of the alert that is out, for dedupe. The nearby message carries it (PRODUCT.md),
+     * and the server copy uses the same one. Null when no alert is out.
+     */
+    var alertId by mutableStateOf<String?>(null)
+        private set
+
+    /** Rotating sender pseudonym: new for every alert, never her name or account. */
+    var pseudonym by mutableStateOf("")
+        private set
+
     var reached by mutableIntStateOf(0)
     val responders = mutableStateListOf<Responder>()
 
@@ -33,6 +47,8 @@ class AlertState {
     }
 
     fun send() {
+        alertId = UUID.randomUUID().toString()
+        pseudonym = newPseudonym()
         reached = 0
         responders.clear()
         phase = AlertPhase.Sent
@@ -40,9 +56,18 @@ class AlertState {
 
     fun end() {
         phase = AlertPhase.None
+        alertId = null
         reached = 0
         responders.clear()
     }
+}
+
+private val random = SecureRandom()
+
+/** e.g. "Sender 7QK2". No vowels in the code, so it never spells a word. */
+private fun newPseudonym(): String {
+    val letters = "BCDFGHJKLMNPQRSTVWXZ23456789"
+    return "Sender " + (1..4).map { letters[random.nextInt(letters.length)] }.joinToString("")
 }
 
 /** One short, silent pulse: felt in a pocket, heard by no one. */
