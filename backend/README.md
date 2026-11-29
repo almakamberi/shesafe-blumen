@@ -50,6 +50,9 @@ Tests use an in-memory SQLite database, so they also run with a local PHP 8.2+ (
 
 - `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`: the admin login created by `db:seed`. The values in
   `.env.example` are local test values; set your own anywhere shared.
-- Colours and font for the admin are tokens in `config/blumen.php` (the palette is not final).
+- The admin uses the app's design (DESIGN.md, "Data Field"): black ground, white ink, one grey,
+  1px hairlines instead of cards, 4px corners, Public Sans for words and JetBrains Mono for numbers
+  (the same font files as the app, in `public/fonts/blumen`). The tokens are in `config/blumen.php`
+  and must match the app's `Tokens.kt`; the styles are in `public/css/blumen/admin.css`, with no build step.
 - Demo data (`DemoSeeder`) is synthetic: names start with "Demo", emails end in `example.test`.
   It is skipped when `APP_ENV=production`.

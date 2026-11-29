@@ -2,6 +2,9 @@
 
 namespace App\Providers\Filament;
 
+use App\Support\BlumenTheme;
+use Filament\Enums\ThemeMode;
+use Filament\FontProviders\LocalFontProvider;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -10,20 +13,19 @@ use Filament\Navigation\NavigationGroup;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
-use Filament\Support\Colors\Color;
+use Filament\View\PanelsRenderHook;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\HtmlString;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 class AdminPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
     {
-        $palette = config('blumen.palette');
-
         return $panel
             ->default()
             ->id('admin')
@@ -31,13 +33,16 @@ class AdminPanelProvider extends PanelProvider
             ->brandName('b.lumen Operate')
             ->login()
             ->authGuard('admin')
-            ->font(config('blumen.font'))
-            // Colour tokens live in config/blumen.php (the palette is not final).
-            ->colors([
-                'primary' => Color::hex($palette['primary']),
-                'gray' => Color::hex($palette['gray']),
-                'alert' => Color::hex($palette['alert']),
-            ])
+            // The app's "Data Field" world: always dark, tokens from config/blumen.php.
+            ->defaultThemeMode(ThemeMode::Dark)
+            ->darkMode(true, true)
+            ->colors(BlumenTheme::colors())
+            ->font('Public Sans', url: asset('css/blumen/fonts.css'), provider: LocalFontProvider::class)
+            ->monoFont('JetBrains Mono', url: asset('css/blumen/fonts.css'), provider: LocalFontProvider::class)
+            ->renderHook(PanelsRenderHook::STYLES_AFTER, fn () => new HtmlString(
+                '<style>'.BlumenTheme::cssVariables().'</style>'
+                .'<link rel="stylesheet" href="'.e(asset('css/blumen/admin.css')).'?v='.filemtime(public_path('css/blumen/admin.css')).'">'
+            ))
             ->navigationGroups([
                 NavigationGroup::make('Community'),
                 NavigationGroup::make('Mentoring'),

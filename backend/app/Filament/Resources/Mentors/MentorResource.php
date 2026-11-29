@@ -98,8 +98,8 @@ class MentorResource extends Resource
                 TextColumn::make('partnerOrganisation.name')->label('Partner')->placeholder('—')->toggleable(),
                 TextColumn::make('focus')->label('Focus area')->toggleable()->limit(30),
                 TextColumn::make('vetting_status')->label('Vetting')->badge()->sortable(),
-                TextColumn::make('sessions_count')->counts('sessions')->label('Sessions')->sortable(),
-                TextColumn::make('created_at')->label('Applied')->date()->sortable()->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('sessions_count')->counts('sessions')->label('Sessions')->fontFamily('mono')->sortable(),
+                TextColumn::make('created_at')->label('Applied')->date()->fontFamily('mono')->sortable()->toggleable(isToggledHiddenByDefault: true),
             ])
             ->defaultSort('created_at', 'desc')
             ->filters([

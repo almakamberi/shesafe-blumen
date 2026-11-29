@@ -19,7 +19,7 @@ class VettingActions
         return Action::make('approve')
             ->label('Approve')
             ->icon(Heroicon::OutlinedCheckCircle)
-            ->color('success')
+            ->color('primary')
             ->visible(fn (Mentor $record) => $record->vetting_status !== VettingStatus::Approved)
             ->requiresConfirmation()
             ->modalHeading(fn (Mentor $record) => "Approve {$record->name}?")

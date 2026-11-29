@@ -13,16 +13,22 @@ return [
     ],
 
     /*
-    | Admin colour tokens. The palette is not final: change it here only.
-    | `alert` is used for active alerts and nothing else.
+    | Design tokens, the same values as the Android app's BlumenColors
+    | (app/src/main/java/com/blumen/app/ui/theme/Tokens.kt). The palette is not
+    | final: when it changes there, change it here too. Nothing else in the
+    | admin holds a colour.
+    |
+    | `alert` is for active alerts only. Nothing else in the admin is red.
     */
-    'palette' => [
-        'primary' => env('BLUMEN_COLOR_PRIMARY', '#0E9F9A'), // teal
-        'navy' => env('BLUMEN_COLOR_NAVY', '#0F2A4A'),
-        'alert' => env('BLUMEN_COLOR_ALERT', '#C8352D'),
-        'gray' => env('BLUMEN_COLOR_MUTED', '#5B6B7F'),
+    'tokens' => [
+        'ground' => '#000000',    // the only background
+        'ink' => '#FFFFFF',       // text, icons, and the fill of primary actions
+        'ink_muted' => '#8A8A8A', // secondary text (6.1:1 on black)
+        'rule' => '#2A2A2A',      // 1px hairlines
+        'raised' => '#111111',    // dialogs, dropdowns, hover rows
+        'alert' => '#FF3B30',     // active alerts only
     ],
 
-    'font' => env('BLUMEN_FONT', 'Public Sans'),
+    'corner' => '4px',
 
 ];

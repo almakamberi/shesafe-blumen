@@ -45,6 +45,16 @@ class AlertResource extends Resource
         return 'alert';
     }
 
+    /** Alert URLs take a numeric id only, so e.g. /alerts/create is a 404, not a database error. */
+    public static function resolveRecordRouteBinding(int|string $key, ?\Closure $modifyQuery = null): ?Model
+    {
+        if (! ctype_digit((string) $key)) {
+            return null;
+        }
+
+        return parent::resolveRecordRouteBinding($key, $modifyQuery);
+    }
+
     public static function canCreate(): bool
     {
         return false;
@@ -99,10 +109,10 @@ class AlertResource extends Resource
                     ->searchable(),
                 TextColumn::make('sender_pseudonym')->label('Pseudonym')->searchable(),
                 TextColumn::make('status')->badge()->sortable(),
-                TextColumn::make('created_at')->label('Started')->dateTime('j M Y, H:i')->sortable(),
-                TextColumn::make('ended_at')->label('Ended')->dateTime('j M Y, H:i')->placeholder('Still active')->sortable(),
-                TextColumn::make('phones_reached')->label('Phones reached')->numeric()->sortable(),
-                TextColumn::make('responders_count')->label('Responders')->numeric()->sortable(),
+                TextColumn::make('created_at')->label('Started')->dateTime('j M Y, H:i')->fontFamily('mono')->sortable(),
+                TextColumn::make('ended_at')->label('Ended')->dateTime('j M Y, H:i')->placeholder('Still active')->fontFamily('mono')->sortable(),
+                TextColumn::make('phones_reached')->label('Phones reached')->numeric()->fontFamily('mono')->sortable(),
+                TextColumn::make('responders_count')->label('Responders')->numeric()->fontFamily('mono')->sortable(),
             ])
             ->defaultSort('created_at', 'desc')
             ->poll('15s')

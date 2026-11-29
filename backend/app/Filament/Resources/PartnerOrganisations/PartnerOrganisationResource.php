@@ -61,7 +61,7 @@ class PartnerOrganisationResource extends Resource
                 TextColumn::make('name')->searchable()->sortable(),
                 TextColumn::make('type')->badge()->color('gray'),
                 TextColumn::make('contact_email')->label('Contact')->toggleable(),
-                TextColumn::make('mentors_count')->counts('mentors')->label('Mentors')->sortable(),
+                TextColumn::make('mentors_count')->counts('mentors')->label('Mentors')->fontFamily('mono')->sortable(),
                 IconColumn::make('is_active')->label('Active')->boolean(),
             ])
             ->defaultSort('name')
