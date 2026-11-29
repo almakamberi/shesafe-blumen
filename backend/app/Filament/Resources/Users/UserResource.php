@@ -71,8 +71,8 @@ class UserResource extends Resource
                 IconColumn::make('is_paused')->label('Paused')->boolean()
                     ->trueIcon(Heroicon::OutlinedPauseCircle)->falseIcon(Heroicon::OutlinedMinus)
                     ->trueColor('warning')->falseColor('gray'),
-                TextColumn::make('circles_count')->counts('circles')->label('Circles')->sortable(),
-                TextColumn::make('created_at')->label('Joined')->date()->sortable(),
+                TextColumn::make('circles_count')->counts('circles')->label('Circles')->fontFamily('mono')->sortable(),
+                TextColumn::make('created_at')->label('Joined')->date()->fontFamily('mono')->sortable(),
             ])
             ->defaultSort('created_at', 'desc')
             ->filters([

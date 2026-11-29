@@ -23,6 +23,16 @@ class AdminPanelTest extends TestCase
         $this->get('/admin/login')->assertOk();
     }
 
+    public function test_the_admin_uses_the_app_design_tokens(): void
+    {
+        $this->get('/admin/login')
+            ->assertOk()
+            ->assertSee('css/blumen/admin.css', false)
+            ->assertSee('css/blumen/fonts.css', false)
+            ->assertSee('--bl-ground:#000000', false)
+            ->assertSee('--bl-alert:#FF3B30', false);
+    }
+
     public function test_app_users_cannot_open_the_admin(): void
     {
         $this->actingAs(User::factory()->create(), 'web')

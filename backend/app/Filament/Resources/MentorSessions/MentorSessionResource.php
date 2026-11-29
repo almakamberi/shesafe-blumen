@@ -79,11 +79,11 @@ class MentorSessionResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('starts_at')->label('Starts')->dateTime('D j M Y, H:i')->sortable(),
+                TextColumn::make('starts_at')->label('Starts')->dateTime('D j M Y · H:i')->fontFamily('mono')->sortable(),
                 TextColumn::make('mentor.name')->label('Mentor')->searchable(),
                 TextColumn::make('user.name')->label('User')->searchable(),
                 TextColumn::make('mode')->badge(),
-                TextColumn::make('duration_minutes')->label('Duration')->suffix(' min')->sortable(),
+                TextColumn::make('duration_minutes')->label('Duration')->suffix(' min')->fontFamily('mono')->sortable(),
                 TextColumn::make('status')->badge()->sortable(),
             ])
             ->defaultSort('starts_at', 'desc')

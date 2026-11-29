@@ -1,0 +1,7 @@
+/* The same font files the Android app bundles (app/src/main/res/font). */
+@font-face { font-family: "Public Sans"; font-weight: 400; font-style: normal; font-display: swap; src: url("../../fonts/blumen/public_sans_regular.ttf") format("truetype"); }
+@font-face { font-family: "Public Sans"; font-weight: 500; font-style: normal; font-display: swap; src: url("../../fonts/blumen/public_sans_medium.ttf") format("truetype"); }
+@font-face { font-family: "Public Sans"; font-weight: 600; font-style: normal; font-display: swap; src: url("../../fonts/blumen/public_sans_semibold.ttf") format("truetype"); }
+@font-face { font-family: "Public Sans"; font-weight: 700; font-style: normal; font-display: swap; src: url("../../fonts/blumen/public_sans_bold.ttf") format("truetype"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url("../../fonts/blumen/jetbrains_mono_regular.ttf") format("truetype"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 500; font-style: normal; font-display: swap; src: url("../../fonts/blumen/jetbrains_mono_medium.ttf") format("truetype"); }

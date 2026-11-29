@@ -60,8 +60,8 @@ class CircleResource extends Resource
             ->columns([
                 TextColumn::make('name')->searchable()->sortable(),
                 TextColumn::make('owner.name')->label('Owner')->searchable(),
-                TextColumn::make('members_count')->counts('members')->label('Members')->sortable(),
-                TextColumn::make('created_at')->label('Created')->date()->sortable(),
+                TextColumn::make('members_count')->counts('members')->label('Members')->fontFamily('mono')->sortable(),
+                TextColumn::make('created_at')->label('Created')->date()->fontFamily('mono')->sortable(),
             ])
             ->defaultSort('created_at', 'desc')
             ->recordActions([
