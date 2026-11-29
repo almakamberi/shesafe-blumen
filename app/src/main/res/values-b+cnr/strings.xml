@@ -152,10 +152,8 @@
     <string name="check_lockscreen_t">Zaključani ekran</string>
     <string name="check_lockscreen_d">Koristi PIN ili otisak prsta i sakrij sadržaj poruka na zaključanom ekranu.</string>
     <string name="online_report_title">Prijavi i potraži pomoć</string>
-    <string name="online_report_steps">1. Prvo napravi snimke ekrana, s vidljivim datumom i imenom računa.\n2. Otvori objavu, poruku ili profil i dodirni meni (⋯ ili ime osobe).\n3. Izaberi Prijavi (Report) i prati korake.\n4. Blokiraj ili ograniči račun.</string>
     <string name="online_report_help">Otvori pomoć za %1$s</string>
     <string name="online_report_mentor">Razgovaraj s mentoricom o uznemiravanju na internetu</string>
-    <string name="online_report_danger">Ako si u opasnosti, pozovi 112.</string>
     <plurals name="home_helpers_desc">
         <item quantity="one">%1$d telefon pomagačice u krugu od %2$d metara.</item>
         <item quantity="few">%1$d telefona pomagačica u krugu od %2$d metara.</item>
@@ -181,4 +179,42 @@
         <item quantity="few">%1$s članice</item>
         <item quantity="other">%1$s članica</item>
     </plurals>
+
+    <!-- Online harassment help, inside Safe online. Phone numbers and links live in OnlineScreen.kt. -->
+    <string name="online_evidence_title">Sačuvaj snimke ekrana kao dokaz</string>
+    <string name="online_evidence_desc">Prije nego što blokiraš ili prijaviš</string>
+    <string name="online_evidence_steps">1. Napravi snimak ekrana: istovremeno pritisni dugme za uključivanje i dugme za smanjivanje zvuka.\n2. Provjeri da se vide ime računa, poruka i datum ili vrijeme.\n3. Kopiraj link do profila ili objave i čuvaj ga sa snimcima ekrana.\n4. Sačuvaj ih prije nego što blokiraš ili prijaviš. U nekim aplikacijama blokiranje sakrije razgovor.\n5. Ako drugi mogu vidjeti tvoje fotografije, premjesti snimke ekrana u Zaključanu mapu (Locked Folder) u Google Photos.\n\nAko ti je previše ponovo gledati poruke, neko kome vjeruješ može napraviti snimke umjesto tebe.</string>
+    <string name="online_step_evidence">Sačuvaj dokaze</string>
+    <string name="online_step_block">Blokiraj</string>
+    <string name="online_step_report">Prijavi</string>
+    <string name="instagram_evidence">Napravi snimak ekrana komentara, poruke ili profila, s vidljivim korisničkim imenom. Ako je to fotografija ili video koji nestaje u razgovoru, Instagram mu javlja da si napravila snimak ekrana.</string>
+    <string name="instagram_block">Otvori njegov profil, dodirni ⋯ gore, pa Blokiraj (Block). Ograniči (Restrict) je tiša opcija: ne vidi kad si na mreži ni kad si pročitala poruke.</string>
+    <string name="instagram_report">Pritisni i drži poruku ili komentar, ili dodirni ⋯ na njegovom profilu, pa Prijavi (Report). Instagram mu ne javlja ko je prijavio.</string>
+    <string name="tiktok_evidence">Napravi snimak ekrana videa, komentara ili poruke, s vidljivim korisničkim imenom. Kopiraj i link do njegovog profila.</string>
+    <string name="tiktok_block">Otvori njegov profil, dodirni strelicu ili ⋯ gore, pa Blokiraj (Block).</string>
+    <string name="tiktok_report">Pritisni i drži komentar ili poruku, ili koristi isti meni na njegovom profilu, pa Prijavi (Report). TikTok mu ne javlja ko je prijavio.</string>
+    <string name="facebook_evidence">Napravi snimak ekrana objave, komentara ili razgovora, s vidljivim imenom. Kopiraj link do profila: dodirni ⋯ na njegovom profilu, pa Kopiraj link (Copy link).</string>
+    <string name="facebook_block">Na Facebooku otvori njegov profil, dodirni ⋯, pa Blokiraj (Block). U Messengeru otvori razgovor, dodirni njegovo ime, pa Blokiraj. Ograniči (Restrict) u Messengeru je tiša opcija.</string>
+    <string name="facebook_report">Na objavi ili komentaru dodirni ⋯, pa Prijavi (Report; može pisati Find support or report). U Messengeru otvori razgovor, dodirni njegovo ime, pa Prijavi. Facebook mu ne javlja ko je prijavio.</string>
+    <string name="whatsapp_evidence">Napravi snimak ekrana razgovora, s njegovim imenom ili brojem na vrhu. Možeš sačuvati i cijeli razgovor: dodirni ⋮, Više (More), Izvezi razgovor (Export chat), i čuvaj datoteku negdje gdje je samo ti možeš otvoriti.</string>
+    <string name="whatsapp_block">Otvori razgovor, dodirni njegovo ime ili broj na vrhu, pa Blokiraj (Block).</string>
+    <string name="whatsapp_report">Otvori razgovor, dodirni njegovo ime ili broj, pa Prijavi (Report). WhatsApp dobije posljednje poruke koje ti je poslao kako bi ih provjerio. On nije obaviješten.</string>
+    <string name="snapchat_evidence">Snapchat mu javlja kad napraviš snimak ekrana razgovora ili Snapa. Ako ti se to ne čini sigurno, fotografiši ekran drugim telefonom.</string>
+    <string name="snapchat_block">U Chatu pritisni i drži njegovo ime, dodirni Upravljaj prijateljstvom (Manage Friendship), pa Blokiraj (Block).</string>
+    <string name="snapchat_report">Koristi isti meni i dodirni Prijavi (Report), ili pritisni i drži Snap ili poruku i dodirni Prijavi. Snapchat mu ne javlja ko je prijavio.</string>
+    <string name="x_evidence">Napravi snimak ekrana objave ili poruke, s vidljivim korisničkim imenom. Kopiraj link objave: dodirni podijeli (share), pa Kopiraj link (Copy link).</string>
+    <string name="x_block">Otvori njegov profil, dodirni ⋯, pa Blokiraj (Block). Utišaj (Mute) sakrije njegove objave, a on nije obaviješten.</string>
+    <string name="x_report">Dodirni ⋯ na objavi ili na njegovom profilu, pa Prijavi (Report). X mu ne javlja ko je prijavio.</string>
+    <string name="online_kosovo_title">Pomoć na Kosovu</string>
+    <string name="res_emergency">Hitne službe</string>
+    <string name="res_emergency_d">Ako si sada u opasnosti</string>
+    <string name="res_police">Kosovska policija</string>
+    <string name="res_police_d">Za prijavu prijetnji, uhođenja ili ucjene</string>
+    <string name="res_victim">Zastupnici žrtava</string>
+    <string name="res_victim_d">Besplatna linija. Podrška ako prijaviš ili ideš na sud</string>
+    <string name="res_kwn">Mreža žena Kosova</string>
+    <string name="res_kwn_d">Ako policija ili druge službe ne reaguju</string>
+    <string name="res_legal">Besplatna pravna pomoć na internetu</string>
+    <string name="res_legal_d">Zatraži pravnu pomoć ili podnesi pritužbu</string>
+    <string name="online_mentors_title">Mentorice za uznemiravanje na internetu</string>
 </resources>

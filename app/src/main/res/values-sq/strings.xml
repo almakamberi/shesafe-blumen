@@ -152,10 +152,8 @@
     <string name="check_lockscreen_t">Ekrani i kyçjes</string>
     <string name="check_lockscreen_d">Përdor PIN ose gjurmë gishti dhe fshihe përmbajtjen e mesazheve në ekranin e kyçjes.</string>
     <string name="online_report_title">Raporto dhe merr ndihmë</string>
-    <string name="online_report_steps">1. Bëj fillimisht pamje ekrani, me datën dhe emrin e llogarisë të dukshme.\n2. Hape postimin, mesazhin ose profilin dhe prek menynë (⋯ ose emrin e personit).\n3. Zgjidh Raporto (Report) dhe ndiq hapat.\n4. Blloko ose kufizo llogarinë.</string>
     <string name="online_report_help">Hap ndihmën e %1$s</string>
     <string name="online_report_mentor">Fol me një mentore për ngacmimin online</string>
-    <string name="online_report_danger">Nëse je në rrezik, telefono 112.</string>
     <plurals name="home_helpers_desc">
         <item quantity="one">%1$d telefon ndihmëseje brenda %2$d metrave.</item>
         <item quantity="other">%1$d telefona ndihmësesh brenda %2$d metrave.</item>
@@ -176,4 +174,42 @@
         <item quantity="one">%1$s anëtare</item>
         <item quantity="other">%1$s anëtare</item>
     </plurals>
+
+    <!-- Online harassment help, inside Safe online. Phone numbers and links live in OnlineScreen.kt. -->
+    <string name="online_evidence_title">Ruaj pamjet e ekranit si provë</string>
+    <string name="online_evidence_desc">Para se të bllokosh ose raportosh</string>
+    <string name="online_evidence_steps">1. Bëj një pamje ekrani: shtyp njëkohësisht butonin e ndezjes dhe atë të uljes së zërit.\n2. Kontrollo që të duken emri i llogarisë, mesazhi dhe data ose ora.\n3. Kopjo lidhjen e profilit ose të postimit dhe mbaje bashkë me pamjet e ekranit.\n4. Ruaji para se të bllokosh ose raportosh. Në disa aplikacione, bllokimi e fsheh bisedën.\n5. Nëse të tjerët mund t\'i shohin fotot e tua, zhvendosi pamjet e ekranit te Dosja e kyçur (Locked Folder) në Google Photos.\n\nNëse të rishikosh mesazhet është shumë e rëndë, dikush që i beson mund t\'i bëjë pamjet e ekranit për ty.</string>
+    <string name="online_step_evidence">Ruaj provat</string>
+    <string name="online_step_block">Blloko</string>
+    <string name="online_step_report">Raporto</string>
+    <string name="instagram_evidence">Bëj pamje ekrani të komentit, mesazhit ose profilit, me emrin e përdoruesit të dukshëm. Nëse është foto ose video që zhduket në bisedë, Instagram i tregon se ke bërë pamje ekrani.</string>
+    <string name="instagram_block">Hape profilin e tij, prek ⋯ lart, pastaj Blloko (Block). Kufizo (Restrict) është mundësi më e qetë: nuk e sheh kur je online ose kur i ke lexuar mesazhet.</string>
+    <string name="instagram_report">Shtyp gjatë mesazhin ose komentin, ose prek ⋯ në profilin e tij, pastaj Raporto (Report). Instagram nuk i tregon kush e raportoi.</string>
+    <string name="tiktok_evidence">Bëj pamje ekrani të videos, komentit ose mesazhit, me emrin e përdoruesit të dukshëm. Kopjo edhe lidhjen e profilit të tij.</string>
+    <string name="tiktok_block">Hape profilin e tij, prek shigjetën ose ⋯ lart, pastaj Blloko (Block).</string>
+    <string name="tiktok_report">Shtyp gjatë komentin ose mesazhin, ose përdor të njëjtën meny në profilin e tij, pastaj Raporto (Report). TikTok nuk i tregon kush e raportoi.</string>
+    <string name="facebook_evidence">Bëj pamje ekrani të postimit, komentit ose bisedës, me emrin e tij të dukshëm. Kopjo lidhjen e profilit: prek ⋯ në profilin e tij, pastaj Kopjo lidhjen (Copy link).</string>
+    <string name="facebook_block">Në Facebook, hape profilin e tij, prek ⋯, pastaj Blloko (Block). Në Messenger, hape bisedën, prek emrin e tij, pastaj Blloko. Kufizo (Restrict) në Messenger është mundësi më e qetë.</string>
+    <string name="facebook_report">Te një postim ose koment, prek ⋯, pastaj Raporto (Report; mund të shkruajë Find support or report). Në Messenger, hape bisedën, prek emrin e tij, pastaj Raporto. Facebook nuk i tregon kush e raportoi.</string>
+    <string name="whatsapp_evidence">Bëj pamje ekrani të bisedës, me emrin ose numrin e tij lart. Mund ta ruash edhe gjithë bisedën: prek ⋮, Më shumë (More), Eksporto bisedën (Export chat), dhe mbaje skedarin diku ku vetëm ti mund ta hapësh.</string>
+    <string name="whatsapp_block">Hape bisedën, prek emrin ose numrin e tij lart, pastaj Blloko (Block).</string>
+    <string name="whatsapp_report">Hape bisedën, prek emrin ose numrin e tij, pastaj Raporto (Report). WhatsApp merr mesazhet e fundit që të ka dërguar, që t\'i kontrollojë. Atij nuk i tregohet.</string>
+    <string name="snapchat_evidence">Snapchat i tregon kur bën pamje ekrani të një bisede ose Snap-i. Nëse kjo nuk të duket e sigurt, fotografo ekranin me një telefon tjetër.</string>
+    <string name="snapchat_block">Te Chat, shtyp gjatë emrin e tij, prek Menaxho miqësinë (Manage Friendship), pastaj Blloko (Block).</string>
+    <string name="snapchat_report">Përdor të njëjtën meny dhe prek Raporto (Report), ose shtyp gjatë një Snap ose mesazh dhe prek Raporto. Snapchat nuk i tregon kush e raportoi.</string>
+    <string name="x_evidence">Bëj pamje ekrani të postimit ose mesazhit, me emrin e përdoruesit të dukshëm. Kopjo lidhjen e postimit: prek ndaj (share), pastaj Kopjo lidhjen (Copy link).</string>
+    <string name="x_block">Hape profilin e tij, prek ⋯, pastaj Blloko (Block). Hesht (Mute) i fsheh postimet e tij dhe atij nuk i tregohet.</string>
+    <string name="x_report">Prek ⋯ te postimi ose në profilin e tij, pastaj Raporto (Report). X nuk i tregon kush e raportoi.</string>
+    <string name="online_kosovo_title">Ndihmë në Kosovë</string>
+    <string name="res_emergency">Emergjenca</string>
+    <string name="res_emergency_d">Nëse je në rrezik tani</string>
+    <string name="res_police">Policia e Kosovës</string>
+    <string name="res_police_d">Për të raportuar kërcënime, përndjekje ose shantazh</string>
+    <string name="res_victim">Mbrojtësit e Viktimave</string>
+    <string name="res_victim_d">Linjë falas. Mbështetje nëse raporton ose shkon në gjykatë</string>
+    <string name="res_kwn">Rrjeti i Grave të Kosovës</string>
+    <string name="res_kwn_d">Nëse policia ose shërbimet e tjera nuk përgjigjen</string>
+    <string name="res_legal">Ndihmë juridike falas online</string>
+    <string name="res_legal_d">Kërko ndihmë juridike ose bëj një ankesë</string>
+    <string name="online_mentors_title">Mentore për ngacmimin online</string>
 </resources>

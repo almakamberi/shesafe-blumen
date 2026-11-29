@@ -152,10 +152,8 @@
     <string name="check_lockscreen_t">Заклучен екран</string>
     <string name="check_lockscreen_d">Користи PIN или отпечаток од прст и скриј ја содржината на пораките на заклучениот екран.</string>
     <string name="online_report_title">Пријави и побарај помош</string>
-    <string name="online_report_steps">1. Прво направи слики од екранот, со видлив датум и име на сметката.\n2. Отвори ја објавата, пораката или профилот и допри го менито (⋯ или името на лицето).\n3. Избери Пријави (Report) и следи ги чекорите.\n4. Блокирај ја или ограничи ја сметката.</string>
     <string name="online_report_help">Отвори помош за %1$s</string>
     <string name="online_report_mentor">Разговарај со менторка за вознемирување на интернет</string>
-    <string name="online_report_danger">Ако си во опасност, повикај 112.</string>
     <plurals name="home_helpers_desc">
         <item quantity="one">%1$d телефон на помошничка во радиус од %2$d метри.</item>
         <item quantity="other">%1$d телефони на помошнички во радиус од %2$d метри.</item>
@@ -176,4 +174,42 @@
         <item quantity="one">%1$s членка</item>
         <item quantity="other">%1$s членки</item>
     </plurals>
+
+    <!-- Online harassment help, inside Safe online. Phone numbers and links live in OnlineScreen.kt. -->
+    <string name="online_evidence_title">Зачувај слики од екранот како доказ</string>
+    <string name="online_evidence_desc">Пред да блокираш или пријавиш</string>
+    <string name="online_evidence_steps">1. Направи слика од екранот: притисни ги истовремено копчето за вклучување и копчето за намалување на звукот.\n2. Провери дали се гледаат името на сметката, пораката и датумот или времето.\n3. Копирај ја врската до профилот или објавата и чувај ја со сликите од екранот.\n4. Зачувај ги пред да блокираш или пријавиш. Во некои апликации блокирањето го крие разговорот.\n5. Ако други луѓе можат да ги гледаат твоите фотографии, премести ги сликите од екранот во Заклучената папка (Locked Folder) во Google Photos.\n\nАко ти е премногу повторно да ги гледаш пораките, некој на кого му веруваш може да ги направи сликите наместо тебе.</string>
+    <string name="online_step_evidence">Зачувај докази</string>
+    <string name="online_step_block">Блокирај</string>
+    <string name="online_step_report">Пријави</string>
+    <string name="instagram_evidence">Направи слика од екранот на коментарот, пораката или профилот, со видливо корисничко име. Ако е фотографија или видео што исчезнува во разговор, Instagram му кажува дека си направила слика од екранот.</string>
+    <string name="instagram_block">Отвори го неговиот профил, допри ⋯ горе, па Блокирај (Block). Ограничи (Restrict) е потивка можност: не гледа кога си онлајн или кога си ги прочитала пораките.</string>
+    <string name="instagram_report">Притисни ја подолго пораката или коментарот, или допри ⋯ на неговиот профил, па Пријави (Report). Instagram не му кажува кој пријавил.</string>
+    <string name="tiktok_evidence">Направи слика од екранот на видеото, коментарот или пораката, со видливо корисничко име. Копирај ја и врската до неговиот профил.</string>
+    <string name="tiktok_block">Отвори го неговиот профил, допри ја стрелката или ⋯ горе, па Блокирај (Block).</string>
+    <string name="tiktok_report">Притисни го подолго коментарот или пораката, или користи го истото мени на неговиот профил, па Пријави (Report). TikTok не му кажува кој пријавил.</string>
+    <string name="facebook_evidence">Направи слика од екранот на објавата, коментарот или разговорот, со видливо име. Копирај ја врската до профилот: допри ⋯ на неговиот профил, па Копирај врска (Copy link).</string>
+    <string name="facebook_block">На Facebook, отвори го неговиот профил, допри ⋯, па Блокирај (Block). Во Messenger, отвори го разговорот, допри го неговото име, па Блокирај. Ограничи (Restrict) во Messenger е потивка можност.</string>
+    <string name="facebook_report">На објава или коментар, допри ⋯, па Пријави (Report; може да пишува Find support or report). Во Messenger, отвори го разговорот, допри го неговото име, па Пријави. Facebook не му кажува кој пријавил.</string>
+    <string name="whatsapp_evidence">Направи слика од екранот на разговорот, со неговото име или број горе. Можеш да го зачуваш и целиот разговор: допри ⋮, Повеќе (More), Извези разговор (Export chat), и чувај ја датотеката каде што само ти можеш да ја отвориш.</string>
+    <string name="whatsapp_block">Отвори го разговорот, допри го неговото име или број горе, па Блокирај (Block).</string>
+    <string name="whatsapp_report">Отвори го разговорот, допри го неговото име или број, па Пријави (Report). WhatsApp ги добива последните пораки што ти ги испратил, за да ги провери. Тој не се известува.</string>
+    <string name="snapchat_evidence">Snapchat му кажува кога ќе направиш слика од екранот на разговор или Snap. Ако тоа не ти се чини безбедно, сликај го екранот со друг телефон.</string>
+    <string name="snapchat_block">Во Chat, притисни го подолго неговото име, допри Управувај со пријателството (Manage Friendship), па Блокирај (Block).</string>
+    <string name="snapchat_report">Користи го истото мени и допри Пријави (Report), или притисни подолго Snap или порака и допри Пријави. Snapchat не му кажува кој пријавил.</string>
+    <string name="x_evidence">Направи слика од екранот на објавата или пораката, со видливо корисничко име. Копирај ја врската до објавата: допри сподели (share), па Копирај врска (Copy link).</string>
+    <string name="x_block">Отвори го неговиот профил, допри ⋯, па Блокирај (Block). Занеми (Mute) ги крие неговите објави и тој не се известува.</string>
+    <string name="x_report">Допри ⋯ на објавата или на неговиот профил, па Пријави (Report). X не му кажува кој пријавил.</string>
+    <string name="online_kosovo_title">Помош во Косово</string>
+    <string name="res_emergency">Итни служби</string>
+    <string name="res_emergency_d">Ако си во опасност сега</string>
+    <string name="res_police">Косовска полиција</string>
+    <string name="res_police_d">За пријавување закани, следење или уцена</string>
+    <string name="res_victim">Застапници на жртви</string>
+    <string name="res_victim_d">Бесплатна линија. Поддршка ако пријавиш или одиш на суд</string>
+    <string name="res_kwn">Мрежа на жени на Косово</string>
+    <string name="res_kwn_d">Ако полицијата или другите служби не реагираат</string>
+    <string name="res_legal">Бесплатна правна помош онлајн</string>
+    <string name="res_legal_d">Побарај правна помош или поднеси жалба</string>
+    <string name="online_mentors_title">Менторки за вознемирување на интернет</string>
 </resources>

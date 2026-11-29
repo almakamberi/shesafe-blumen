@@ -198,8 +198,44 @@
     <string name="check_lockscreen_t">Lock screen</string>
     <string name="check_lockscreen_d">Use a PIN or fingerprint, and hide message content on the lock screen.</string>
     <string name="online_report_title">Report &amp; get help</string>
-    <string name="online_report_steps">1. Take screenshots first, with the date and the account name visible.\n2. Open the post, message or profile and tap the menu (⋯ or the person\'s name).\n3. Choose Report and follow the steps.\n4. Block or restrict the account.</string>
     <string name="online_report_help">Open %1$s help</string>
     <string name="online_report_mentor">Talk to a mentor about online harassment</string>
-    <string name="online_report_danger">If you\'re in danger, call 112.</string>
+
+    <!-- Online harassment help, inside Safe online. Phone numbers and links live in OnlineScreen.kt. -->
+    <string name="online_evidence_title">Keep screenshots as evidence</string>
+    <string name="online_evidence_desc">Before you block or report</string>
+    <string name="online_evidence_steps">1. Take a screenshot: press the power and volume-down buttons together.\n2. Check that the account name, the message and the date or time can be seen.\n3. Copy the link to their profile or the post and keep it with the screenshots.\n4. Save them before you block or report. On some apps, blocking hides the conversation.\n5. If other people can see your photos, move the screenshots to the Locked Folder in Google Photos.\n\nIf looking at the messages again is too much, someone you trust can take the screenshots for you.</string>
+    <string name="online_step_evidence">Keep evidence</string>
+    <string name="online_step_block">Block</string>
+    <string name="online_step_report">Report</string>
+    <string name="instagram_evidence">Screenshot the comment, message or profile with the username showing. If it\'s a disappearing photo or video in a chat, Instagram tells them you took a screenshot.</string>
+    <string name="instagram_block">Open their profile, tap ⋯ at the top, then Block. Restrict is a quieter option: they can\'t see when you\'re online or when you\'ve read their messages.</string>
+    <string name="instagram_report">Press and hold the message or comment, or tap ⋯ on their profile, then Report. Instagram doesn\'t tell them who reported.</string>
+    <string name="tiktok_evidence">Screenshot the video, comment or message with their username showing. Copy the link to their profile too.</string>
+    <string name="tiktok_block">Open their profile, tap the arrow or ⋯ at the top, then Block.</string>
+    <string name="tiktok_report">Press and hold the comment or message, or use the same menu on their profile, then Report. TikTok doesn\'t tell them who reported.</string>
+    <string name="facebook_evidence">Screenshot the post, comment or chat with their name showing. Copy the link to their profile: tap ⋯ on their profile, then Copy link.</string>
+    <string name="facebook_block">On Facebook, open their profile, tap ⋯, then Block. In Messenger, open the chat, tap their name, then Block. Restrict in Messenger is a quieter option.</string>
+    <string name="facebook_report">On a post or comment, tap ⋯, then Report (it may say Find support or report). In Messenger, open the chat, tap their name, then Report. Facebook doesn\'t tell them who reported.</string>
+    <string name="whatsapp_evidence">Screenshot the chat with their name or number at the top. You can also save the whole chat: tap ⋮, More, Export chat, and keep the file somewhere only you can open.</string>
+    <string name="whatsapp_block">Open the chat, tap their name or number at the top, then Block.</string>
+    <string name="whatsapp_report">Open the chat, tap their name or number, then Report. WhatsApp gets the last few messages they sent you so it can check them. They aren\'t told.</string>
+    <string name="snapchat_evidence">Snapchat tells them when you screenshot a chat or a Snap. If that doesn\'t feel safe, use another phone to take a photo of your screen.</string>
+    <string name="snapchat_block">In Chat, press and hold their name, tap Manage Friendship, then Block.</string>
+    <string name="snapchat_report">Use the same menu and tap Report, or press and hold a Snap or message and tap Report. Snapchat doesn\'t tell them who reported.</string>
+    <string name="x_evidence">Screenshot the post or message with their username showing. Copy the post\'s link: tap share, then Copy link.</string>
+    <string name="x_block">Open their profile, tap ⋯, then Block. Mute hides their posts, and they aren\'t told.</string>
+    <string name="x_report">Tap ⋯ on the post or on their profile, then Report. X doesn\'t tell them who reported.</string>
+    <string name="online_kosovo_title">Help in Kosovo</string>
+    <string name="res_emergency">Emergency</string>
+    <string name="res_emergency_d">If you\'re in danger right now</string>
+    <string name="res_police">Kosovo Police</string>
+    <string name="res_police_d">To report threats, stalking or blackmail</string>
+    <string name="res_victim">Victim Advocates</string>
+    <string name="res_victim_d">Free line. Support if you report or go to court</string>
+    <string name="res_kwn">Kosovo Women\'s Network</string>
+    <string name="res_kwn_d">If the police or other services don\'t respond</string>
+    <string name="res_legal">Free legal help online</string>
+    <string name="res_legal_d">Ask for legal help or make a complaint</string>
+    <string name="online_mentors_title">Mentors for online harassment</string>
 </resources>

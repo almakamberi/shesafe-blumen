@@ -31,6 +31,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -56,9 +57,16 @@ private enum class Filter(@StringRes val label: Int) { All(R.string.filter_all),
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-fun MentorsScreen(app: AppState, contentPadding: PaddingValues) {
+fun MentorsScreen(
+    app: AppState,
+    contentPadding: PaddingValues,
+    /** Open this mentor's sheet on arrival (from another screen), then call [onMentorOpened]. */
+    openMentorId: String? = null,
+    onMentorOpened: () -> Unit = {},
+) {
     var filter by rememberSaveable { mutableStateOf(Filter.All) }
-    var openId by rememberSaveable { mutableStateOf<String?>(null) }
+    var openId by rememberSaveable { mutableStateOf(openMentorId) }
+    LaunchedEffect(Unit) { if (openMentorId != null) onMentorOpened() }
 
     val shown = app.mentors.filter {
         when (filter) {

@@ -89,6 +89,7 @@ The values in `backend/.env.example` are local test values. Set your own before 
 | Mentors, Circles, Me | Done, with in-memory demo data |
 | Countdown → Sent | Done: 7-second countdown with PIN cancel, Sent with Call 112 and PIN to end (reach and responders are a scripted demo) |
 | Calculator disguise | Done: launcher icon and name swap, working calculator, PIN + = to open |
+| Safe online (Home) | Done: tell my circles (demo, nothing is sent yet), privacy check-up, online harassment help: screenshots as evidence, block and report steps for Instagram, TikTok, Facebook & Messenger, WhatsApp, Snapchat and X, Kosovo help numbers, mentors for online harassment |
 | Helper alert (receiving side) | Next |
 | Nearby alerts over Bluetooth | Not started |
 | App ↔ backend API | Alerts are reported to the admin's alert log (debug builds, demo sign-in). Everything else still uses local demo data |

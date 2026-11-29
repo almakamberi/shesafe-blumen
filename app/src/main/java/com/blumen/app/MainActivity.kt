@@ -96,6 +96,8 @@ private fun BlumenApp(demo: String? = null, startTab: String? = null) {
     }
     val alert = remember { AlertState() }
     var online by rememberSaveable { mutableStateOf(false) }
+    // A mentor to open when the Mentors tab next shows, e.g. from Safe online.
+    var mentorToOpen by rememberSaveable { mutableStateOf<String?>(null) }
 
     // The team's log copy of the alert follows the counts. AlertReporter never blocks or
     // shows anything: the nearby alert does not wait for, or depend on, the server.
@@ -164,7 +166,7 @@ private fun BlumenApp(demo: String? = null, startTab: String? = null) {
                 app = app,
                 firstName = base.firstName,
                 onBack = { online = false },
-                onOpenMentors = { online = false; tab = Tab.Mentors },
+                onOpenMentor = { id -> mentorToOpen = id; online = false; tab = Tab.Mentors },
                 contentPadding = padding,
             ) else HomeScreen(
                 state = base.copy(helping = app.helping, discreet = app.discreet),
@@ -177,7 +179,7 @@ private fun BlumenApp(demo: String? = null, startTab: String? = null) {
                 onSafeOnline = { online = true },
                 contentPadding = padding,
             )
-            Tab.Mentors -> MentorsScreen(app, padding)
+            Tab.Mentors -> MentorsScreen(app, padding, openMentorId = mentorToOpen, onMentorOpened = { mentorToOpen = null })
             Tab.Circles -> CirclesScreen(app, padding)
             Tab.Me -> MeScreen(app, firstName = base.firstName, contentPadding = padding)
         }
