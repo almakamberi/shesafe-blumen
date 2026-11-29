@@ -3,6 +3,7 @@ package com.blumen.app
 import android.content.Intent
 import android.os.Bundle
 import android.provider.Settings
+import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -45,6 +46,10 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        // Disguised: keep b.lumen out of the recent-apps thumbnail and screenshots.
+        if (Prefs.disguised(this)) {
+            window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
+        }
         // Debug builds only, for screenshots:
         //   adb shell am start -n com.blumen.app/.MainActivity --es demo empty
         //   (typical, empty, bt_off, paused, discreet)  and  --es tab mentors|circles|me
@@ -70,8 +75,9 @@ private fun BlumenApp(demo: String? = null, startTab: String? = null) {
         "discreet" -> DemoHome.Discreet
         else -> DemoHome.Typical
     }
+    val context = LocalContext.current
     val app = remember {
-        AppState().apply {
+        AppState(context.applicationContext).apply {
             helping = base.helping
             discreet = base.discreet
         }
@@ -79,7 +85,6 @@ private fun BlumenApp(demo: String? = null, startTab: String? = null) {
     var tab by rememberSaveable {
         mutableStateOf(Tab.entries.firstOrNull { it.name.equals(startTab, ignoreCase = true) } ?: Tab.Home)
     }
-    val context = LocalContext.current
     val alert = remember { AlertState() }
 
     // The alert flow takes the whole screen: no navigation bar, nothing else competing.
@@ -89,11 +94,11 @@ private fun BlumenApp(demo: String? = null, startTab: String? = null) {
             when (alert.phase) {
                 AlertPhase.Countdown -> CountdownScreen(
                     helpersNearby = base.helpersNearby,
-                    checkPin = { it == app.pin },
+                    checkPin = { app.checkPin(it) },
                     onSend = { alert.send() },
                     onCancelled = { alert.end() },
                 )
-                AlertPhase.Sent -> SentScreen(alert = alert, checkPin = { it == app.pin }, onEnded = { alert.end() })
+                AlertPhase.Sent -> SentScreen(alert = alert, checkPin = { app.checkPin(it) }, onEnded = { alert.end() })
                 AlertPhase.None -> Unit
             }
         }

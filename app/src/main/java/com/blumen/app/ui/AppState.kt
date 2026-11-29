@@ -1,5 +1,8 @@
 package com.blumen.app.ui
 
+import android.content.Context
+import com.blumen.app.Prefs
+
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -28,14 +31,22 @@ data class Circle(
  * In-memory app state for the demo. Every value here is SYNTHETIC: no real people or
  * organisations. Replace with the Laravel API once `backend/` exists.
  */
-class AppState {
+class AppState(private val context: Context) {
     var helping by mutableStateOf(true)
     var discreet by mutableStateOf(false)
 
-    /** Cancel PIN. Demo default until she sets her own; persist with DataStore before release. */
-    var pin by mutableStateOf("1234")
+    /** Cancel PIN lives in [Prefs] as a hash; demo PIN 1234 until she sets her own. */
+    var pinIsDefault by mutableStateOf(Prefs.pinIsDefault(context))
         private set
-    var pinIsDefault by mutableStateOf(true)
+    var disguised by mutableStateOf(Prefs.disguised(context))
+        private set
+
+    fun checkPin(pin: String) = Prefs.checkPin(context, pin)
+
+    fun changeDisguise(on: Boolean) {
+        Prefs.setDisguised(context, on)
+        disguised = on
+    }
 
     val requestedMentorIds = mutableStateListOf<String>()
 
@@ -62,7 +73,7 @@ class AppState {
     }
 
     fun changePin(newPin: String) {
-        pin = newPin
+        Prefs.setPin(context, newPin)
         pinIsDefault = false
     }
 }

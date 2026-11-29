@@ -14,10 +14,12 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Bluetooth
+import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.VisibilityOff
@@ -41,6 +43,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.withStyle
@@ -62,6 +65,9 @@ import com.blumen.app.ui.theme.MeasureStyle
 fun MeScreen(app: AppState, firstName: String, contentPadding: PaddingValues) {
     val context = LocalContext.current
     var settingPin by rememberSaveable { mutableStateOf(false) }
+    var confirmingDisguise by rememberSaveable { mutableStateOf(false) }
+    // Set when she asked for the disguise but still had the demo PIN: turn it on after saving her own.
+    var disguiseAfterPin by rememberSaveable { mutableStateOf(false) }
 
     Column(
         Modifier
@@ -100,6 +106,13 @@ fun MeScreen(app: AppState, firstName: String, contentPadding: PaddingValues) {
                 icon = { RowIcon(Icons.Outlined.VisibilityOff) },
                 checked = app.discreet,
                 onChange = { app.discreet = it },
+            )
+            SwitchRow(
+                headline = "Look like a calculator",
+                supporting = if (app.disguised) "On · open b.lumen by typing your PIN, then =" else "Icon and name change to Calculator",
+                icon = { RowIcon(Icons.Outlined.Calculate) },
+                checked = app.disguised,
+                onChange = { on -> if (on) confirmingDisguise = true else app.changeDisguise(false) },
             )
             ListRow(
                 headline = "Cancel PIN",
@@ -140,7 +153,23 @@ fun MeScreen(app: AppState, firstName: String, contentPadding: PaddingValues) {
 
     if (settingPin) {
         ModalBottomSheet(onDismissRequest = { settingPin = false }, containerColor = BlumenColors.Raised) {
-            PinSheet(onSave = { app.changePin(it); settingPin = false })
+            PinSheet(onSave = {
+                app.changePin(it)
+                settingPin = false
+                if (disguiseAfterPin) { disguiseAfterPin = false; app.changeDisguise(true) }
+            })
+        }
+    }
+
+    if (confirmingDisguise) {
+        ModalBottomSheet(onDismissRequest = { confirmingDisguise = false }, containerColor = BlumenColors.Raised) {
+            DisguiseSheet(
+                needsPin = app.pinIsDefault,
+                onConfirm = {
+                    confirmingDisguise = false
+                    if (app.pinIsDefault) { disguiseAfterPin = true; settingPin = true } else app.changeDisguise(true)
+                },
+            )
         }
     }
 }
@@ -176,6 +205,35 @@ private fun SwitchRow(
 }
 
 @Composable
+private fun DisguiseSheet(needsPin: Boolean, onConfirm: () -> Unit) {
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = BlumenSpace.Gutter).navigationBarsPadding().padding(bottom = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text("Look like a calculator", style = MaterialTheme.typography.headlineSmall)
+        Text(
+            "b.lumen's icon and name change to Calculator, and it opens as a working calculator. " +
+                "To get back in, type your 4-digit PIN and press =.",
+            style = MaterialTheme.typography.bodyLarge,
+        )
+        Text(
+            "Your phone may take a few seconds to show the new icon, and a home-screen shortcut may need adding again. " +
+                "In Settings › Apps the app is still listed as b.lumen.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = BlumenColors.InkMuted,
+        )
+        Button(
+            onClick = onConfirm,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+            shape = MaterialTheme.shapes.small,
+            colors = ButtonDefaults.buttonColors(containerColor = BlumenColors.Ink, contentColor = BlumenColors.Ground),
+        ) {
+            Text(if (needsPin) "Set my PIN first" else "Turn on", style = MaterialTheme.typography.labelLarge)
+        }
+    }
+}
+
+@Composable
 private fun PinSheet(onSave: (String) -> Unit) {
     var first by rememberSaveable { mutableStateOf("") }
     var second by rememberSaveable { mutableStateOf("") }
@@ -183,7 +241,14 @@ private fun PinSheet(onSave: (String) -> Unit) {
     val ready = first.length == 4 && first == second
 
     Column(
-        Modifier.fillMaxWidth().padding(horizontal = BlumenSpace.Gutter).navigationBarsPadding().imePadding().padding(bottom = 16.dp),
+        Modifier
+            .fillMaxWidth()
+            // Scrolls above the keyboard so both fields and Save stay reachable.
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = BlumenSpace.Gutter)
+            .navigationBarsPadding()
+            .imePadding()
+            .padding(bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text("Set your cancel PIN", style = MaterialTheme.typography.headlineSmall)
@@ -192,8 +257,13 @@ private fun PinSheet(onSave: (String) -> Unit) {
             style = MaterialTheme.typography.bodyLarge,
             color = BlumenColors.InkMuted,
         )
-        PinField("New PIN", first) { first = it }
-        PinField("Repeat PIN", second, error = if (mismatch) "The two PINs don't match. Try again." else null) { second = it }
+        PinField("New PIN", first, imeAction = ImeAction.Next) { first = it }
+        PinField(
+            "Repeat PIN", second,
+            error = if (mismatch) "The two PINs don't match. Try again." else null,
+            imeAction = ImeAction.Done,
+            onDone = { if (ready) onSave(first) },
+        ) { second = it }
         Button(
             onClick = { onSave(first) },
             enabled = ready,
@@ -210,7 +280,14 @@ private fun PinSheet(onSave: (String) -> Unit) {
 }
 
 @Composable
-private fun PinField(label: String, value: String, error: String? = null, onChange: (String) -> Unit) {
+private fun PinField(
+    label: String,
+    value: String,
+    error: String? = null,
+    imeAction: ImeAction = ImeAction.Done,
+    onDone: () -> Unit = {},
+    onChange: (String) -> Unit,
+) {
     OutlinedTextField(
         value = value,
         onValueChange = { v -> onChange(v.filter(Char::isDigit).take(4)) },
@@ -219,7 +296,8 @@ private fun PinField(label: String, value: String, error: String? = null, onChan
         isError = error != null,
         supportingText = error?.let { { Text(it) } },
         visualTransformation = PasswordVisualTransformation(),
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword, imeAction = imeAction),
+        keyboardActions = KeyboardActions(onDone = { onDone() }),
         textStyle = MeasureStyle.Row.copy(fontSize = MaterialTheme.typography.titleLarge.fontSize),
         modifier = Modifier.fillMaxWidth(),
         colors = OutlinedTextFieldDefaults.colors(

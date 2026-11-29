@@ -22,6 +22,7 @@ A woman who feels unsafe sends a discreet alert. Nearby women who have opted in 
 - **Reach:** the alert travels to nearby helper phones over Android Nearby Connections / Bluetooth LE. Each alert message carries an alert ID, a rotating sender pseudonym, location, a hops-left count and a signature.
 - **Privacy:** helpers opt in and can pause anytime. Her location is shared **only during an active alert**, and the backend deletes it when the alert ends.
 - **Discreet by design:** a plain app icon, neutral notification text, a black-and-white Home that reads like an ordinary app, and an optional Discreet Home mode that turns Send alert into a normal list row.
+- **Calculator disguise:** in **Me → Look like a calculator**, the app's icon and name change to "Calculator" and it opens as a working calculator. Typing the 4-digit PIN and pressing **=** opens b.lumen. While disguised, b.lumen screens are hidden from recent-app previews and screenshots. In Settings › Apps it is still listed as b.lumen.
 
 What the phone can't do is part of the design: third-party apps can't read the power button, and background voice code words aren't feasible on Android.
 
@@ -71,7 +72,9 @@ The values in `backend/.env.example` are local test values. Set your own before 
 |---|---|
 | Home | Done: helper field, Send alert, helper status, discreet mode |
 | Mentors, Circles, Me | Done, with in-memory demo data |
-| Countdown → Sent → Helper alert | Next: Send alert doesn't open the countdown yet |
+| Countdown → Sent | Done: 7-second countdown with PIN cancel, Sent with Call 112 and PIN to end (reach and responders are a scripted demo) |
+| Calculator disguise | Done: launcher icon and name swap, working calculator, PIN + = to open |
+| Helper alert (receiving side) | Next |
 | Nearby alerts over Bluetooth | Not started |
 | App ↔ backend API | Not connected yet; the app uses local demo data |
 | Admin dashboard | Done: users, mentors and vetting, sessions, partners, circles, alert log |

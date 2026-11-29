@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generic calculator icon for the disguise. Not modelled on any manufacturer's app icon. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/calculator_icon_bg" />
+    <foreground android:drawable="@drawable/ic_calculator_foreground" />
+</adaptive-icon>

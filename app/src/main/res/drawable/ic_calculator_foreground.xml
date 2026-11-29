@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Calculator body with a display and a 3x3 key grid, inside the adaptive-icon safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- display -->
+    <path android:fillColor="#FFFFFF" android:pathData="M38,34h32a2,2 0,0 1,2 2v8a2,2 0,0 1,-2 2h-32a2,2 0,0 1,-2 -2v-8a2,2 0,0 1,2 -2z" />
+    <!-- keys row 1 -->
+    <path android:fillColor="#FFFFFF" android:pathData="M36,50h8v7h-8z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M50,50h8v7h-8z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M64,50h8v7h-8z" />
+    <!-- keys row 2 -->
+    <path android:fillColor="#FFFFFF" android:pathData="M36,61h8v7h-8z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M50,61h8v7h-8z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M64,61h8v7h-8z" />
+    <!-- keys row 3 -->
+    <path android:fillColor="#FFFFFF" android:pathData="M36,72h8v7h-8z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M50,72h8v7h-8z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M64,72h8v7h-8z" />
+</vector>
