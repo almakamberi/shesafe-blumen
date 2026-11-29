@@ -37,6 +37,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
@@ -127,8 +128,8 @@ fun MentorsScreen(
                 ListRow(
                     headline = m.name,
                     supporting = buildAnnotatedString {
-                        // Role is plain text; only the time slot is a measurement.
-                        append(buildMeasured(rowTemplate.replace("%1\$s", m.role), arrayOf("", m.nextFree)))
+                        // Role and weekday are plain text; only the time is a measurement.
+                        append(slotRow(rowTemplate, m.role, m.nextFree))
                         if (m.id in app.requestedMentorIds) append(" · " + requestedShort)
                     },
                     leading = { Initials(m.name) },
@@ -176,7 +177,7 @@ private fun MentorSheet(mentor: Mentor, requested: Boolean, onRequest: () -> Uni
             mentor.topics.forEach { Text(it, style = MaterialTheme.typography.bodyLarge) }
         }
         Text(
-            measured(R.string.mentor_next_free, mentor.nextFree),
+            buildSlot(LocalContext.current.resources.getString(R.string.mentor_next_free), 1, mentor.nextFree),
             style = MaterialTheme.typography.bodyLarge,
         )
         Button(
@@ -195,3 +196,18 @@ private fun MentorSheet(mentor: Mentor, requested: Boolean, onRequest: () -> Uni
         }
     }
 }
+
+/**
+ * A template whose %N$s is a "day time" slot such as "Thu 18:00". Only the time is a
+ * measurement (mono); the weekday is a word and stays in the sentence's own face.
+ */
+internal fun buildSlot(template: String, slotArg: Int, slot: String): AnnotatedString {
+    val cut = slot.lastIndexOf(' ')
+    val day = slot.substring(0, cut + 1)
+    val values = Array(slotArg) { "" }.also { it[slotArg - 1] = slot.substring(cut + 1) }
+    return buildMeasured(template.replace("%$slotArg\$s", day + "%$slotArg\$s"), values)
+}
+
+/** The mentor row line, "%1$s · next %2$s": role as plain text, then the slot. */
+internal fun slotRow(template: String, role: String, slot: String) =
+    buildSlot(template.replace("%1\$s", role), 2, slot)

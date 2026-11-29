@@ -58,7 +58,7 @@ import androidx.compose.ui.unit.dp
 import com.blumen.app.R
 import com.blumen.app.ui.AppState
 import com.blumen.app.ui.components.Initials
-import com.blumen.app.ui.components.buildMeasured
+import com.blumen.app.ui.mentors.slotRow
 import com.blumen.app.ui.components.ListRow
 import com.blumen.app.ui.components.ListTop
 import com.blumen.app.ui.components.RowIcon
@@ -253,7 +253,7 @@ fun OnlineScreen(
             matching.forEach { m ->
                 ListRow(
                     headline = m.name,
-                    supporting = buildMeasured(rowTemplate.replace("%1\$s", m.role), arrayOf("", m.nextFree)),
+                    supporting = slotRow(rowTemplate, m.role, m.nextFree),
                     leading = { Initials(m.name) },
                     onClick = { onOpenMentor(m.id) },
                 )

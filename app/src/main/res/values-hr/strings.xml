@@ -10,7 +10,7 @@
     <string name="home_greeting">Dobro veče, %1$s</string>
     <string name="home_send_alert">Pošalji uzbunu</string>
     <string name="home_send_hint">Dodirni · 7 s za otkazivanje</string>
-    <string name="home_session">Mentorska sesija sa %1$s</string>
+    <string name="home_session">Mentorska sesija · %1$s</string>
     <string name="home_session_detail">%1$s · Video · 45 min</string>
     <string name="home_walk">Isprati me kući</string>
     <string name="home_fake_call">Lažni poziv</string>
