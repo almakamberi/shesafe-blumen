@@ -31,4 +31,11 @@ return [
 
     'corner' => '4px',
 
+    /*
+    | An active alert with no update from the phone for this many minutes is
+    | marked expired by `alerts:expire` (run every minute by the scheduler),
+    | which deletes its location.
+    */
+    'alert_expire_minutes' => (int) env('ALERT_EXPIRE_MINUTES', 60),
+
 ];

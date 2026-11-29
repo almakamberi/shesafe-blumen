@@ -4,7 +4,7 @@ services:
     image: blumen-backend
     ports:
       - "${APP_PORT:-8080}:8000"
-    environment:
+    environment: &app-env
       DB_CONNECTION: pgsql
       DB_HOST: postgres
       DB_PORT: 5432
@@ -14,6 +14,19 @@ services:
     volumes:
       - .:/var/www/html
     depends_on:
+      postgres:
+        condition: service_healthy
+
+  # Runs scheduled jobs, such as expiring alerts whose phone stopped updating.
+  scheduler:
+    image: blumen-backend
+    command: ["php", "artisan", "schedule:work"]
+    environment: *app-env
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      app:
+        condition: service_started
       postgres:
         condition: service_healthy
 
