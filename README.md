@@ -1,0 +1,98 @@
+# b.lumen
+
+**b.lumen** ("be enlightened") is a women's safety and mentorship app for Prishtina, Kosovo. It is our entry for the SheSafe Online hackathon (November 2026).
+
+A woman who feels unsafe sends a discreet alert. Nearby women who have opted in as helpers get it on their phones, phone to phone over Bluetooth, and can respond. The app is also used on ordinary days: mentor sessions with vetted volunteers and professionals, Walk me home, a fake call, and circles of people she trusts.
+
+**Team:** Alma Kamberi (product) and Elsa Halili (development).
+
+## What's in this repository
+
+| Path | What it is |
+|---|---|
+| `app/` | Android app, Kotlin and Jetpack Compose |
+| `backend/` | Laravel 12 API with the Filament admin dashboard for the team. See [backend/README.md](backend/README.md) |
+| [PRODUCT.md](PRODUCT.md) | Product context: users, purpose, constraints, open decisions |
+| [DESIGN.md](DESIGN.md) | Design system for the app: colours, type, components, rules |
+| `.impeccable/` | Design records: the design system data and the Home screen brief |
+
+## How it works
+
+- **Trigger:** the in-app **Send alert** button, or a lock-screen shortcut (a Quick Settings tile is planned). A 7-second countdown with a PIN to cancel prevents accidental alerts.
+- **Reach:** the alert travels to nearby helper phones over Android Nearby Connections / Bluetooth LE. Each alert message carries an alert ID, a rotating sender pseudonym, location, a hops-left count and a signature.
+- **Privacy:** helpers opt in and can pause anytime. Her location is shared **only during an active alert**, and the backend deletes it when the alert ends.
+- **Discreet by design:** a plain app icon, neutral notification text, a black-and-white Home that reads like an ordinary app, and an optional Discreet Home mode that turns Send alert into a normal list row.
+
+What the phone can't do is part of the design: third-party apps can't read the power button, and background voice code words aren't feasible on Android.
+
+## Run the Android app
+
+You need JDK 17 or newer, the Android SDK (platform 35) and an Android phone with USB debugging on (Android 8.0 or newer).
+
+```sh
+./gradlew installDebug
+```
+
+On Windows use `gradlew.bat installDebug`. Android Studio works too: open the repository root.
+
+Create a `local.properties` file with `sdk.dir=<path to your Android SDK>` if Android Studio hasn't made one.
+
+### Demo states (debug builds only)
+
+Launch Home in a given state, or open a given tab:
+
+```sh
+adb shell am start -n com.blumen.app/.MainActivity --es demo empty
+adb shell am start -n com.blumen.app/.MainActivity --es tab mentors
+```
+
+- `demo`: `typical`, `empty` (no helpers nearby), `bt_off`, `paused`, `discreet`
+- `tab`: `home`, `mentors`, `circles`, `me`
+
+All people, mentors and circles in the app are synthetic demo data.
+
+## Run the admin dashboard
+
+You need Docker. The short version, from `backend/`:
+
+```sh
+cp .env.example .env
+docker compose up -d --build
+docker compose exec app php artisan migrate --seed
+```
+
+Then open <http://localhost:8080/admin>. The full guide, the admin login settings and the privacy rules are in [backend/README.md](backend/README.md).
+
+The values in `backend/.env.example` are local test values. Set your own before deploying anywhere shared.
+
+## Status
+
+| Area | State |
+|---|---|
+| Home | Done: helper field, Send alert, helper status, discreet mode |
+| Mentors, Circles, Me | Done, with in-memory demo data |
+| Countdown → Sent → Helper alert | Next: Send alert doesn't open the countdown yet |
+| Nearby alerts over Bluetooth | Not started |
+| App ↔ backend API | Not connected yet; the app uses local demo data |
+| Admin dashboard | Done: users, mentors and vetting, sessions, partners, circles, alert log |
+
+Open decisions are tracked in [PRODUCT.md](PRODUCT.md). Among them:
+
+- how the helper count and nearest distance are computed
+- how alert signatures work with rotating pseudonyms
+- what Circles contain beyond the first version
+
+The colour palette and logo are **not final**. All app colours live in one file, `app/src/main/java/com/blumen/app/ui/theme/Tokens.kt`, so the chosen palette swaps in there. The admin's colours are in `backend/config/blumen.php`.
+
+## Design and accessibility
+
+The app follows WCAG 2.2 AA and trauma-informed design:
+
+- one primary action per screen
+- plain English
+- touch targets of at least 48 dp
+- no flashing
+- no alarming red outside the alert flow
+- copy that never shames or blames
+
+The rules are written down in [DESIGN.md](DESIGN.md).
