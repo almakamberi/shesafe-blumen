@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T13:00:00Z",
+  "title": "Design System: b.lumen",
+  "seededFrom": {
+    "world": "ikeda-datamatics",
+    "name": "Data Field",
+    "seed": "7ea5bad920854dd4",
+    "roll": "bolder re-roll 1, lead by deal order"
+  },
+  "extensions": {
+    "colorMeta": {
+      "ground": { "role": "neutral", "displayName": "Pure Black", "canonical": "#000000", "placeholder": true, "source": "BlumenColors.Ground", "tonalRamp": ["#000000", "#0A0A0A", "#111111", "#1A1A1A", "#2A2A2A", "#4A4A4A", "#8A8A8A", "#F2F2F2"] },
+      "ink": { "role": "primary", "displayName": "Signal White", "canonical": "#FFFFFF", "placeholder": true, "source": "BlumenColors.Ink", "tonalRamp": ["#1F1F1F", "#3B3B3B", "#5C5C5C", "#7E7E7E", "#A1A1A1", "#C4C4C4", "#E6E6E6", "#FFFFFF"] },
+      "ink-muted": { "role": "neutral", "displayName": "Instrument Grey", "canonical": "#8A8A8A", "placeholder": true, "source": "BlumenColors.InkMuted", "contrastOnGround": "6.1:1", "tonalRamp": ["#262626", "#3A3A3A", "#4F4F4F", "#666666", "#8A8A8A", "#A8A8A8", "#C9C9C9", "#EBEBEB"] },
+      "rule": { "role": "neutral", "displayName": "Hairline", "canonical": "#2A2A2A", "placeholder": true, "source": "BlumenColors.Rule", "decorativeOnly": true, "tonalRamp": ["#111111", "#1A1A1A", "#222222", "#2A2A2A", "#3A3A3A", "#555555", "#7A7A7A", "#A0A0A0"] },
+      "raised": { "role": "neutral", "displayName": "Raised Black", "canonical": "#111111", "placeholder": true, "source": "BlumenColors.Raised", "note": "Sheets and dialogs; not yet exercised on a shipped screen.", "tonalRamp": ["#050505", "#0A0A0A", "#111111", "#1A1A1A", "#242424", "#333333", "#4A4A4A", "#666666"] },
+      "alert": { "role": "tertiary", "displayName": "Alert Red", "canonical": "#FF3B30", "placeholder": true, "source": "BlumenColors.Alert", "scope": "Alert flow only, from countdown onward. Never on Home.", "tonalRamp": ["#3D0906", "#66110C", "#991A12", "#CC2318", "#FF3B30", "#FF6B62", "#FF9C96", "#FFD3D0"] }
+    },
+    "typographyMeta": {
+      "title-large": { "displayName": "Title Large", "purpose": "The Send alert label only; the heaviest word on screen." },
+      "headline-small": { "displayName": "Headline Small", "purpose": "Screen headings (greeting, Me)." },
+      "title-medium": { "displayName": "Title Medium", "purpose": "List row headlines, toggle titles; field state messages at 18sp/24sp." },
+      "body-large": { "displayName": "Body Large", "purpose": "Status lines." },
+      "body-medium": { "displayName": "Body Medium", "purpose": "Supporting lines in rows and the slab's cancel line." },
+      "body-small": { "displayName": "Body Small", "purpose": "Caption under the helper count." },
+      "label-large": { "displayName": "Label Large", "purpose": "Text and outlined buttons (Pause / Resume, Turn on Bluetooth)." },
+      "label-medium": { "displayName": "Label Medium", "purpose": "Defined small label; not yet exercised on Home." },
+      "measure-hero": { "displayName": "Measure Hero", "purpose": "Helper count in the data field." },
+      "measure-row": { "displayName": "Measure Row", "purpose": "Time span inside a row's supporting line (AnnotatedString), e.g. the 18:30 in '18:30 · Video · 45 min'." },
+      "measure-readout": { "displayName": "Measure Readout", "purpose": "Instrument readout flow row under the field, in grey." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "field-drift", "value": "linear, 60000ms, infinite restart", "purpose": "Data field bars and sine drift one full pass per minute. Never flashes." },
+      { "name": "field-reduced", "value": "static at phase 0.25 when ANIMATOR_DURATION_SCALE == 0", "purpose": "Remove animations holds the field still." }
+    ],
+    "breakpoints": [
+      { "name": "font-scale-compact", "value": "fontScale >= 1.3", "purpose": "With Bluetooth on, the data field shrinks from 250dp to 168dp first so text never clips." }
+    ],
+    "dataField": {
+      "barCount": "min(24 + helpers * 4, 160)",
+      "barWidthsDp": [1, 1, 1, 2, 3],
+      "barAlpha": "0.55-1.0, deterministic per count",
+      "fade": "vertical: transparent 0, opaque 0.28-0.72, transparent 1",
+      "sineStrokeDp": 1.2,
+      "sineAmplitude": "12% of field height",
+      "sineMidline": "max(60% of height, figure height + amplitude + 8dp), capped at height - amplitude - 2dp",
+      "figureClearance": "figure size measured via onSizeChanged; bars with x inside the figure width start at the figure's bottom and fade in (transparent 0, opaque 0.18-0.72, transparent 1); no opaque backing",
+      "figurePadding": "14dp top, 12dp end, 8dp bottom (16dp when Bluetooth off)",
+      "zeroHelpersDim": 0.22,
+      "bluetoothOff": "draw nothing; field wraps content height around message and button",
+      "readout": ["Bluetooth on (omitted when off)", "Nearest N m (only when known; PLACEHOLDER pending mechanism confirmation)", "Location shared only in an alert"]
+    },
+    "drift": [
+      { "item": "Navigation bar indicator", "observed": "Material default pill (full radius)", "system": "4dp corners", "status": "Not canonized, not repaired." },
+      { "item": "Outlined button (Turn on Bluetooth)", "observed": "Material default pill (full radius); Button shape not overridden", "system": "4dp corners", "status": "Not canonized, not repaired." },
+      { "item": "Readout words in mono", "observed": "Bluetooth on / Location shared only in an alert set in Measure Readout", "system": "Mono Reports Rule", "status": "Sanctioned by the direction contract (mono readout along the field base); recorded as the readout exception." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Send Alert Slab",
+      "kind": "button",
+      "refersTo": "send-alert-slab",
+      "description": "The one primary action on Home: full-width white slab, 104dp, black type.",
+      "html": "<button class=\"ds-slab\"><span class=\"ds-slab-t\">Send alert</span><span class=\"ds-slab-s\">Tap · 7 s to cancel</span></button>",
+      "css": ".ds-slab { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; width: 100%; height: 104px; padding: 0 22px; background: #FFFFFF; color: #000000; border: none; border-radius: 4px; font-family: 'Public Sans', sans-serif; cursor: pointer; } .ds-slab-t { font-size: 26px; line-height: 32px; font-weight: 700; letter-spacing: -0.01em; } .ds-slab-s { font-size: 14px; line-height: 20px; } .ds-slab:active { background: #E6E6E6; } .ds-slab:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }"
+    },
+    {
+      "name": "List Row",
+      "kind": "custom",
+      "refersTo": "list-row",
+      "description": "Hairline-divided row; 24dp leading icon slot, 16dp gap, headline, grey supporting line with mono time span, grey chevron at the edge.",
+      "html": "<div class=\"ds-rows\"><button class=\"ds-row\"><span class=\"ds-row-lead\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\"><path d=\"M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zm-7 5h5v5h-5z\" fill=\"currentColor\"/></svg></span><span class=\"ds-row-body\"><span class=\"ds-row-h\">Session with mentor Drita</span><span class=\"ds-row-s\"><span class=\"ds-row-t\">18:30</span> · Video · 45 min</span></span><svg class=\"ds-row-chev\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path d=\"M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z\" fill=\"currentColor\"/></svg></button></div>",
+      "css": ".ds-rows { background: #000000; border-top: 1px solid #2A2A2A; } .ds-row { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 56px; padding: 8px 0; background: #000000; color: #FFFFFF; border: none; border-bottom: 1px solid #2A2A2A; text-align: left; cursor: pointer; } .ds-row-lead { width: 24px; flex: none; display: flex; justify-content: center; } .ds-row-body { flex: 1; display: flex; flex-direction: column; } .ds-row-h { font-family: 'Public Sans', sans-serif; font-size: 16px; line-height: 22px; font-weight: 500; } .ds-row-s { font-family: 'Public Sans', sans-serif; font-size: 14px; line-height: 20px; color: #8A8A8A; } .ds-row-t { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-variant-numeric: tabular-nums; } .ds-row-chev { color: #8A8A8A; margin-right: -8px; } .ds-row:active { background: #111111; } .ds-row:focus-visible { outline: 2px solid #FFFFFF; outline-offset: -2px; }"
+    },
+    {
+      "name": "Text Button",
+      "kind": "button",
+      "refersTo": "text-button",
+      "description": "In-line toggle (Pause / Resume), white Label Large, no end padding so it meets the right gutter.",
+      "html": "<button class=\"ds-textbtn\">Pause</button>",
+      "css": ".ds-textbtn { min-height: 48px; padding: 0 0 0 12px; background: transparent; color: #FFFFFF; border: none; font-family: 'Public Sans', sans-serif; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer; } .ds-textbtn:active { color: #8A8A8A; } .ds-textbtn:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; border-radius: 4px; }"
+    },
+    {
+      "name": "Outlined Button",
+      "kind": "button",
+      "refersTo": "outlined-button",
+      "description": "Recovery action inside a state (Turn on Bluetooth). Shown at the system's 4dp corner; the build currently ships the Material pill (recorded as drift).",
+      "html": "<button class=\"ds-outbtn\">Turn on Bluetooth</button>",
+      "css": ".ds-outbtn { min-height: 48px; padding: 0 24px; background: transparent; color: #FFFFFF; border: 1px solid #8A8A8A; border-radius: 4px; font-family: 'Public Sans', sans-serif; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer; } .ds-outbtn:active { background: #111111; } .ds-outbtn:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-item-selected",
+      "description": "Black bar under a hairline; selected item has a white indicator with black icon, others grey. Indicator shown at 4dp; the build ships the Material pill (recorded as drift).",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-i is-on\" href=\"#\"><span class=\"ds-nav-ind\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path d=\"M12 5.69l5 4.5V18h-2v-6H9v6H7v-7.81l5-4.5M12 3 2 12h3v8h6v-6h2v6h6v-8h3L12 3z\" fill=\"currentColor\"/></svg></span>Home</a><a class=\"ds-nav-i\" href=\"#\"><span class=\"ds-nav-ind\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path d=\"M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\" fill=\"currentColor\"/></svg></span>Me</a></nav>",
+      "css": ".ds-nav { display: flex; background: #000000; border-top: 1px solid #2A2A2A; padding: 12px 0 16px; } .ds-nav-i { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #8A8A8A; text-decoration: none; font-family: 'Public Sans', sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; } .ds-nav-ind { display: flex; align-items: center; justify-content: center; width: 64px; height: 32px; border-radius: 4px; } .ds-nav-i.is-on { color: #FFFFFF; } .ds-nav-i.is-on .ds-nav-ind { background: #FFFFFF; color: #000000; } .ds-nav-i:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }"
+    },
+    {
+      "name": "Data Field",
+      "kind": "custom",
+      "refersTo": "data-field",
+      "description": "Signature: helper network as drifting hairline bars with one sine; count in mono top-left with bars clearing beneath it (no backing box), grey mono readout flow row beneath.",
+      "html": "<div class=\"ds-field\"><div class=\"ds-field-band\"><div class=\"ds-field-bars\"></div><div class=\"ds-field-bars-under\"></div><svg class=\"ds-field-sine\" viewBox=\"0 0 400 100\" preserveAspectRatio=\"none\"><path d=\"M0 72 Q 40 52 80 72 T 160 72 T 240 72 T 320 72 T 400 72\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.2\" vector-effect=\"non-scaling-stroke\"/></svg><div class=\"ds-field-fig\"><div class=\"ds-field-n\">23</div><div class=\"ds-field-c\">helper phones within 600 m</div></div></div><div class=\"ds-field-ro\"><span>Bluetooth on</span><span>Nearest 140 m</span><span>Location shared only in an alert</span></div></div>",
+      "css": ".ds-field { background: #000000; color: #FFFFFF; } .ds-field-band { position: relative; height: 250px; border-top: 1px solid #2A2A2A; border-bottom: 1px solid #2A2A2A; overflow: hidden; } .ds-field-bars, .ds-field-bars-under { position: absolute; top: 0; bottom: 0; background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.9) 0 1px, transparent 1px 7px, rgba(255,255,255,0.6) 7px 9px, transparent 9px 13px, rgba(255,255,255,0.8) 13px 14px, transparent 14px 23px); animation: ds-drift 60s linear infinite; } .ds-field-bars { left: 190px; right: 0; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 28%, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 28%, #000 72%, transparent 100%); } .ds-field-bars-under { left: 0; width: 190px; top: 104px; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 72%, transparent 100%); } .ds-field-fig { position: absolute; top: 14px; left: 0; padding-right: 12px; } .ds-field-n { font-family: 'JetBrains Mono', monospace; font-size: 56px; line-height: 56px; font-weight: 500; font-variant-numeric: tabular-nums; } .ds-field-c { margin-top: 6px; font-family: 'Public Sans', sans-serif; font-size: 13px; line-height: 18px; color: #8A8A8A; } .ds-field-sine { position: absolute; left: 0; top: 0; width: 100%; height: 100%; } .ds-field-ro { display: flex; flex-wrap: wrap; gap: 4px 16px; padding-top: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; color: #8A8A8A; font-variant-numeric: tabular-nums; } @keyframes ds-drift { from { background-position: 0 0; } to { background-position: 400px 0; } } @media (prefers-reduced-motion: reduce) { .ds-field-bars, .ds-field-bars-under { animation: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Live Signal",
+    "overview": "b.lumen draws safety as an instrument reading, not as an emergency poster. The women nearby appear as a calm field of hairline bars on pure black, a single sine running through them, the count set large in a measuring face. Everything else is white ink on black, one grey for secondary text, and hairline rules that divide without boxing. The category default (a red SOS disc on a pastel card stack) is the confirmed anti-reference.\n\nThe world is dark by its own logic: evening use, a shared screen, a woman who must not look like she is using a safety app. Density is low and vertical: a greeting, the field band, one heavy white slab, a status line, then hairline list rows. Weight is spent once per screen, on the single action that matters.\n\nRed does not exist until an alert is underway. Motion is slow enough to read as ambient (one pass per minute) and never flashes; with the system's Remove animations setting the field holds still. The palette is a placeholder: every value lives in `Tokens.kt` (`BlumenColors`) and is meant to be swapped there without touching screens.",
+    "keyCharacteristics": [
+      "Pure black ground, white ink, one muted grey, hairline rules.",
+      "The helper network as a drifting hairline bar field with one sine; density follows the count.",
+      "Monospace with tabular figures for measurements and instrument readouts; Public Sans for words.",
+      "Square-ish 4dp corners everywhere a shape is drawn.",
+      "Flat: no shadows, no cards; rules and the single white slab carry structure.",
+      "Alert red is reserved for the alert flow; Home never shows it."
+    ],
+    "rules": [
+      { "name": "The Red Is An Event Rule", "body": "Alert red appears only after the countdown starts. If a screen is not part of an active alert, it contains no red.", "section": "colors" },
+      { "name": "The One Swap Rule", "body": "Colors are referenced through `BlumenColors` and the Material scheme in `Theme.kt`, never as literals in screens. The final palette replaces values in one file.", "section": "colors" },
+      { "name": "The Dynamic Color Off Rule", "body": "Dynamic Color stays disabled; the chosen palette always wins over wallpaper-derived color.", "section": "colors" },
+      { "name": "The Mono Reports Rule", "body": "Mono is for measurements (counts, metres, times) and the instrument readout line that reports machine state. Headlines, buttons, row titles and prose are always Public Sans. When a measurement sits inside a sentence, only the measurement span is mono.", "section": "typography" },
+      { "name": "The Tabular Rule", "body": "Every mono style sets `tnum`, so counts update in place without reflow.", "section": "typography" },
+      { "name": "The One Heavy Word Rule", "body": "Bold 26sp belongs to the primary action alone; nothing else on a screen may match its weight.", "section": "typography" },
+      { "name": "The No Card Rule", "body": "Content sits directly on black between hairlines. Grouping comes from rules and spacing, never from boxed, shadowed containers.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** take every color from `BlumenColors`; the palette is a placeholder and must stay swappable in one file.",
+      "**Do** keep the Send alert slab white on black, full width, 104dp, and the only Title Large on screen.",
+      "**Do** set counts, distances and times in mono with tabular figures, as a span when they sit inside a sentence.",
+      "**Do** divide content with 1dp `rule` hairlines on pure black.",
+      "**Do** keep list rows on the 24dp icon slot and 16dp gap so headlines share one start line.",
+      "**Do** keep field motion at one pass per 60 s and hold it still under Remove animations.",
+      "**Do** shrink the data field first when text scales up, and keep targets at least 48dp."
+    ],
+    "donts": [
+      "**Don't** show alert red anywhere outside the active alert flow.",
+      "**Don't** flash, pulse, or invert the full frame (WCAG 2.3.1).",
+      "**Don't** wrap content in shadowed cards or add elevation shadows.",
+      "**Don't** back text over the field with an opaque box; let the bars clear it.",
+      "**Don't** set headlines, buttons or row titles in mono.",
+      "**Don't** draw shapes with radii other than 4dp; platform controls such as the Switch keep their native form.",
+      "**Don't** let Dynamic Color override the palette."
+    ]
+  }
+}
