@@ -9,6 +9,7 @@ use App\Filament\Resources\MentorSessions\Pages\CreateMentorSession;
 use App\Filament\Resources\MentorSessions\Pages\EditMentorSession;
 use App\Filament\Resources\MentorSessions\Pages\ListMentorSessions;
 use App\Models\MentorSession;
+use App\Filament\AdminSection;
 use BackedEnum;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\DateTimePicker;
@@ -33,22 +34,35 @@ class MentorSessionResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCalendarDays;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Mentoring';
+    protected static string|UnitEnum|null $navigationGroup = AdminSection::Mentoring;
 
     protected static ?int $navigationSort = 2;
 
-    protected static ?string $navigationLabel = 'Sessions';
 
-    protected static ?string $modelLabel = 'mentor session';
+
+    public static function getModelLabel(): string
+    {
+        return __('mentor session');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('mentor sessions');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Sessions');
+    }
 
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Session')->columns(2)->schema([
+            Section::make(__('Session'))->columns(2)->schema([
                 Select::make('mentor_id')
                     ->label('Mentor')
                     ->relationship('mentor', 'name', fn (Builder $query) => $query->where('vetting_status', VettingStatus::Approved))
-                    ->helperText('Only approved mentors are listed.')
+                    ->helperText(__('Only approved mentors are listed.'))
                     ->searchable()
                     ->preload()
                     ->required(),
@@ -65,7 +79,7 @@ class MentorSessionResource extends Resource
                     ->minValue(15)
                     ->maxValue(240)
                     ->step(15)
-                    ->suffix('min')
+                    ->suffix(__('min'))
                     ->default(45)
                     ->required(),
                 ToggleButtons::make('mode')->options(SessionMode::class)->inline()->required()->default(SessionMode::Video),
@@ -83,7 +97,7 @@ class MentorSessionResource extends Resource
                 TextColumn::make('mentor.name')->label('Mentor')->searchable(),
                 TextColumn::make('user.name')->label('User')->searchable(),
                 TextColumn::make('mode')->badge(),
-                TextColumn::make('duration_minutes')->label('Duration')->suffix(' min')->fontFamily('mono')->sortable(),
+                TextColumn::make('duration_minutes')->label('Duration')->suffix(fn () => ' '.__('min'))->fontFamily('mono')->sortable(),
                 TextColumn::make('status')->badge()->sortable(),
             ])
             ->defaultSort('starts_at', 'desc')

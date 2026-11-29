@@ -6,6 +6,7 @@ use App\Filament\Resources\Users\Pages\CreateUser;
 use App\Filament\Resources\Users\Pages\EditUser;
 use App\Filament\Resources\Users\Pages\ListUsers;
 use App\Models\User;
+use App\Filament\AdminSection;
 use BackedEnum;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\TextInput;
@@ -26,16 +27,26 @@ class UserResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUsers;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Community';
+    protected static string|UnitEnum|null $navigationGroup = AdminSection::Community;
 
     protected static ?int $navigationSort = 1;
 
     protected static ?string $recordTitleAttribute = 'name';
 
+    public static function getModelLabel(): string
+    {
+        return __('user');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('users');
+    }
+
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Profile')->columns(2)->schema([
+            Section::make(__('Profile'))->columns(2)->schema([
                 TextInput::make('name')->required()->maxLength(255),
                 TextInput::make('email')->email()->required()->unique(ignoreRecord: true),
                 TextInput::make('phone')->tel()->maxLength(32),
@@ -44,19 +55,19 @@ class UserResource extends Resource
                     ->revealable()
                     ->required(fn (string $operation) => $operation === 'create')
                     ->dehydrated(fn (?string $state) => filled($state))
-                    ->helperText('Leave empty to keep the current password.')
+                    ->helperText(__('Leave empty to keep the current password.'))
                     ->hiddenOn('view'),
             ]),
-            Section::make('Helper settings')
-                ->description('She controls these in the app. Change them here only if she asks the team to.')
+            Section::make(__('Helper settings'))
+                ->description(__('She controls these in the app. Change them here only if she asks the team to.'))
                 ->columns(2)
                 ->schema([
                     Toggle::make('helper_opt_in')
                         ->label('Helper')
-                        ->helperText('Receives nearby alerts.'),
+                        ->helperText(__('Receives nearby alerts.')),
                     Toggle::make('is_paused')
                         ->label('Paused')
-                        ->helperText('Alerts are paused for now.'),
+                        ->helperText(__('Alerts are paused for now.')),
                 ]),
         ]);
     }

@@ -6,6 +6,7 @@ use App\Filament\Resources\Circles\Pages\CreateCircle;
 use App\Filament\Resources\Circles\Pages\EditCircle;
 use App\Filament\Resources\Circles\Pages\ListCircles;
 use App\Models\Circle;
+use App\Filament\AdminSection;
 use BackedEnum;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
@@ -25,16 +26,26 @@ class CircleResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUserGroup;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Community';
+    protected static string|UnitEnum|null $navigationGroup = AdminSection::Community;
 
     protected static ?int $navigationSort = 2;
 
     protected static ?string $recordTitleAttribute = 'name';
 
+    public static function getModelLabel(): string
+    {
+        return __('circle');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('circles');
+    }
+
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Circle')->columns(2)->schema([
+            Section::make(__('Circle'))->columns(2)->schema([
                 TextInput::make('name')->required()->maxLength(255),
                 Select::make('owner_id')
                     ->label('Owner')
@@ -48,7 +59,7 @@ class CircleResource extends Resource
                     ->multiple()
                     ->searchable()
                     ->preload()
-                    ->helperText('Members choose to join and can leave at any time from the app.')
+                    ->helperText(__('Members choose to join and can leave at any time from the app.'))
                     ->columnSpanFull(),
             ]),
         ]);

@@ -8,7 +8,7 @@ use App\Enums\PartnerType;
 use App\Enums\SessionMode;
 use App\Enums\SessionStatus;
 use App\Enums\VettingStatus;
-use PHPUnit\Framework\TestCase;
+use Tests\TestCase; // labels go through the translator, so the app must boot
 
 class AlertColourTest extends TestCase
 {

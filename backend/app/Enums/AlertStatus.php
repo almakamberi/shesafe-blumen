@@ -19,9 +19,9 @@ enum AlertStatus: string implements HasColor, HasLabel
     public function getLabel(): string
     {
         return match ($this) {
-            self::Active => 'Active',
-            self::Ended => 'Ended',
-            self::Expired => 'Expired',
+            self::Active => __('Active'),
+            self::Ended => __('Ended'),
+            self::Expired => __('Expired'),
         };
     }
 

@@ -8,6 +8,7 @@ use App\Filament\Resources\Mentors\Pages\CreateMentor;
 use App\Filament\Resources\Mentors\Pages\EditMentor;
 use App\Filament\Resources\Mentors\Pages\ListMentors;
 use App\Models\Mentor;
+use App\Filament\AdminSection;
 use BackedEnum;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\EditAction;
@@ -32,7 +33,7 @@ class MentorResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedAcademicCap;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Mentoring';
+    protected static string|UnitEnum|null $navigationGroup = AdminSection::Mentoring;
 
     protected static ?int $navigationSort = 1;
 
@@ -52,13 +53,23 @@ class MentorResource extends Resource
 
     public static function getNavigationBadgeTooltip(): ?string
     {
-        return 'Waiting for vetting';
+        return __('Waiting for vetting');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('mentor');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('mentors');
     }
 
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Mentor')->columns(2)->schema([
+            Section::make(__('Mentor'))->columns(2)->schema([
                 TextInput::make('name')->required()->maxLength(255),
                 TextInput::make('email')->email()->required()->unique(ignoreRecord: true),
                 ToggleButtons::make('type')
@@ -77,12 +88,12 @@ class MentorResource extends Resource
                 TextInput::make('focus')->label('Focus area')->maxLength(255),
                 Textarea::make('bio')->rows(3)->columnSpanFull(),
             ]),
-            Section::make('Vetting')
+            Section::make(__('Vetting'))
                 ->columns(3)
                 ->visibleOn('edit')
                 ->schema([
                     TextEntry::make('vetting_status')->label('Status')->badge(),
-                    TextEntry::make('vetted_at')->label('Decided')->dateTime()->placeholder('Not yet'),
+                    TextEntry::make('vetted_at')->label('Decided')->dateTime()->placeholder(__('Not yet')),
                     TextEntry::make('vettedBy.name')->label('By')->placeholder('—'),
                     TextEntry::make('vetting_note')->label('Note')->placeholder('—')->columnSpanFull(),
                 ]),

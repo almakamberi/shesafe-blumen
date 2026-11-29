@@ -30,27 +30,27 @@ class OperateStats extends StatsOverviewWidget
         $available = User::availableHelpers()->count();
 
         return [
-            Stat::make('Mentors waiting for vetting', $pending)
+            Stat::make(__('Mentors waiting for vetting'), $pending)
                 ->icon(Heroicon::OutlinedAcademicCap)
                 ->color($pending > 0 ? 'warning' : 'gray')
-                ->description($pending > 0 ? 'Review in Mentors' : 'Nothing waiting')
+                ->description($pending > 0 ? __('Review in Mentors') : __('Nothing waiting'))
                 ->url(MentorResource::getUrl('index', ['tab' => 'pending'])),
 
-            Stat::make('Sessions this week', $sessions)
+            Stat::make(__('Sessions this week'), $sessions)
                 ->icon(Heroicon::OutlinedCalendarDays)
-                ->description(now()->startOfWeek()->format('j M').' – '.now()->endOfWeek()->format('j M'))
+                ->description(now()->startOfWeek()->translatedFormat('j M').' – '.now()->endOfWeek()->translatedFormat('j M'))
                 ->url(MentorSessionResource::getUrl('index', ['filters' => ['this_week' => ['isActive' => true]]])),
 
-            Stat::make('Active alerts', $active)
+            Stat::make(__('Active alerts'), $active)
                 ->icon(Heroicon::OutlinedBellAlert)
                 // Alert red only when an alert is live right now.
                 ->color($active > 0 ? 'alert' : 'gray')
-                ->description($active > 0 ? 'Live now' : 'No live alerts')
+                ->description($active > 0 ? __('Live now') : __('No live alerts'))
                 ->url(AlertResource::getUrl('index')),
 
-            Stat::make('Opted-in helpers', $helpers)
+            Stat::make(__('Opted-in helpers'), $helpers)
                 ->icon(Heroicon::OutlinedHeart)
-                ->description("{$available} receiving alerts, ".($helpers - $available).' paused')
+                ->description(__(':available receiving alerts, :paused paused', ['available' => $available, 'paused' => $helpers - $available]))
                 ->url(UserResource::getUrl('index', ['filters' => ['helper_opt_in' => ['value' => true]]])),
         ];
     }

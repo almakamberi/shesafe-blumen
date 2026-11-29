@@ -14,10 +14,10 @@ enum PartnerType: string implements HasLabel
     public function getLabel(): string
     {
         return match ($this) {
-            self::Counselling => 'Counselling',
-            self::Ngo => 'NGO',
-            self::SafetyTraining => 'Safety training',
-            self::Other => 'Other',
+            self::Counselling => __('Counselling'),
+            self::Ngo => __('NGO'),
+            self::SafetyTraining => __('Safety training'),
+            self::Other => __('Other'),
         };
     }
 }

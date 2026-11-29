@@ -14,6 +14,9 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // Hosts such as Render end HTTPS at their proxy; trust its forwarded headers.
         $middleware->trustProxies(at: '*');
+
+        // API messages follow the app's Accept-Language (the admin sets its own, see AdminPanelProvider).
+        $middleware->appendToGroup('api', \App\Http\Middleware\SetLocale::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

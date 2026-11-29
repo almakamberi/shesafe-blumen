@@ -15,10 +15,10 @@ enum SessionStatus: string implements HasColor, HasLabel
     public function getLabel(): string
     {
         return match ($this) {
-            self::Scheduled => 'Scheduled',
-            self::Completed => 'Completed',
-            self::Cancelled => 'Cancelled',
-            self::Missed => 'Did not happen',
+            self::Scheduled => __('Scheduled'),
+            self::Completed => __('Completed'),
+            self::Cancelled => __('Cancelled'),
+            self::Missed => __('Did not happen'),
         };
     }
 

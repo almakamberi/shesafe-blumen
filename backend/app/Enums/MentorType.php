@@ -16,8 +16,8 @@ enum MentorType: string implements HasColor, HasLabel
     public function getLabel(): string
     {
         return match ($this) {
-            self::Volunteer => 'Volunteer',
-            self::Professional => 'Professional',
+            self::Volunteer => __('Volunteer'),
+            self::Professional => __('Professional'),
         };
     }
 

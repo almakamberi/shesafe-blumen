@@ -6,6 +6,7 @@ use App\Enums\AlertStatus;
 use App\Filament\Resources\Alerts\Pages\ListAlerts;
 use App\Filament\Resources\Alerts\Pages\ViewAlert;
 use App\Models\Alert;
+use App\Filament\AdminSection;
 use BackedEnum;
 use Filament\Actions\ViewAction;
 use Filament\Infolists\Components\TextEntry;
@@ -29,7 +30,7 @@ class AlertResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBellAlert;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Safety';
+    protected static string|UnitEnum|null $navigationGroup = AdminSection::Safety;
 
     protected static ?string $recordTitleAttribute = 'sender_pseudonym';
 
@@ -37,7 +38,7 @@ class AlertResource extends Resource
     {
         $active = Alert::active()->count();
 
-        return $active > 0 ? "{$active} active" : null;
+        return $active > 0 ? __(':count active', ['count' => $active]) : null;
     }
 
     public static function getNavigationBadgeColor(): ?string
@@ -75,22 +76,32 @@ class AlertResource extends Resource
         return false;
     }
 
+    public static function getModelLabel(): string
+    {
+        return __('alert');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('alerts');
+    }
+
     public static function infolist(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Alert')->columns(3)->schema([
+            Section::make(__('Alert'))->columns(3)->schema([
                 TextEntry::make('alert_uid')->label('Alert ID')->copyable()->fontFamily('mono')->columnSpan(2),
                 TextEntry::make('status')->badge(),
                 TextEntry::make('sender_pseudonym')->label('Sender pseudonym'),
                 TextEntry::make('created_at')->label('Started')->dateTime(),
-                TextEntry::make('ended_at')->label('Ended')->dateTime()->placeholder('Still active'),
+                TextEntry::make('ended_at')->label('Ended')->dateTime()->placeholder(__('Still active')),
                 TextEntry::make('phones_reached')->label('Phones reached'),
                 TextEntry::make('responders_count')->label('Responders'),
                 TextEntry::make('location')
                     ->label('Location')
                     ->state(fn (Alert $record) => $record->status === AlertStatus::Active
-                        ? 'Shared with nearby helpers while active. Not shown here.'
-                        : 'Deleted when the alert ended.'),
+                        ? __('Shared with nearby helpers while active. Not shown here.')
+                        : __('Deleted when the alert ended.')),
             ]),
         ]);
     }
@@ -110,7 +121,7 @@ class AlertResource extends Resource
                 TextColumn::make('sender_pseudonym')->label('Pseudonym')->searchable(),
                 TextColumn::make('status')->badge()->sortable(),
                 TextColumn::make('created_at')->label('Started')->dateTime('j M Y, H:i')->fontFamily('mono')->sortable(),
-                TextColumn::make('ended_at')->label('Ended')->dateTime('j M Y, H:i')->placeholder('Still active')->fontFamily('mono')->sortable(),
+                TextColumn::make('ended_at')->label('Ended')->dateTime('j M Y, H:i')->placeholder(__('Still active'))->fontFamily('mono')->sortable(),
                 TextColumn::make('phones_reached')->label('Phones reached')->numeric()->fontFamily('mono')->sortable(),
                 TextColumn::make('responders_count')->label('Responders')->numeric()->fontFamily('mono')->sortable(),
             ])

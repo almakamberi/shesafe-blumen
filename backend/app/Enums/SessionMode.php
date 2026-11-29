@@ -13,8 +13,8 @@ enum SessionMode: string implements HasColor, HasLabel
     public function getLabel(): string
     {
         return match ($this) {
-            self::Video => 'Video',
-            self::InPerson => 'In person',
+            self::Video => __('Video'),
+            self::InPerson => __('In person'),
         };
     }
 

@@ -32,6 +32,34 @@ return [
     'corner' => '4px',
 
     /*
+    | Languages of the admin and the API, each named in its own language.
+    | English is the source text and the last fallback.
+    | BCMS: one shared Latin, ijekavian text. lang/translations.py writes it to
+    | bs/hr/sr_Latn/cnr.json. The fallbacks below cover the PHP lang files
+    | (validation) and Filament's own strings, which exist for hr and sr_Latn but not cnr.
+    */
+    'locales' => [
+        'en' => 'English',
+        'sq' => 'Shqip',
+        'mk' => 'Македонски',
+        'bs' => 'Bosanski',
+        'hr' => 'Hrvatski',
+        'sr_Latn' => 'Srpski',
+        'cnr' => 'Crnogorski',
+    ],
+
+    'locale_fallbacks' => [
+        'hr' => 'bs',
+        'sr_Latn' => 'bs',
+        'cnr' => 'bs',
+    ],
+
+    // Dates use Carbon, which has no `cnr`.
+    'carbon_locales' => [
+        'cnr' => 'sr_Latn_ME',
+    ],
+
+    /*
     | An active alert with no update from the phone for this many minutes is
     | marked expired by `alerts:expire` (run every minute by the scheduler),
     | which deletes its location.
