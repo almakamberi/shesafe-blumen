@@ -37,8 +37,8 @@ class AdminPanelProvider extends PanelProvider
             ->defaultThemeMode(ThemeMode::Dark)
             ->darkMode(true, true)
             ->colors(BlumenTheme::colors())
-            ->font('Public Sans', url: asset('css/blumen/fonts.css'), provider: LocalFontProvider::class)
-            ->monoFont('JetBrains Mono', url: asset('css/blumen/fonts.css'), provider: LocalFontProvider::class)
+            ->font('Public Sans', url: fn () => asset('css/blumen/fonts.css'), provider: LocalFontProvider::class)
+            ->monoFont('JetBrains Mono', url: fn () => asset('css/blumen/fonts.css'), provider: LocalFontProvider::class)
             ->renderHook(PanelsRenderHook::STYLES_AFTER, fn () => new HtmlString(
                 '<style>'.BlumenTheme::cssVariables().'</style>'
                 .'<link rel="stylesheet" href="'.e(asset('css/blumen/admin.css')).'?v='.filemtime(public_path('css/blumen/admin.css')).'">'

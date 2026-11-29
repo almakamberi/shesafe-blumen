@@ -71,6 +71,30 @@ computer's Wi-Fi address (the emulator can use `http://10.0.2.2:8080`), not `loc
 - The alert itself still goes phone to phone. If the server can't be reached, the nearby alert is
   unaffected; the app can retry the report later.
 
+## Put it online (free: Render + Neon)
+
+The web service runs on Render's free plan from `render.yaml` (repo root) and `Dockerfile.prod`.
+The database is Neon's free Postgres, because Render's free Postgres is deleted after 30 days.
+
+1. **Neon** (neon.com): create a free project and copy its connection string
+   (`postgresql://…?sslmode=require`).
+2. **Render** (render.com): New → Blueprint, pick this GitHub repository. Render reads `render.yaml`
+   and asks for the values marked `sync: false`:
+   - `DB_URL`: the Neon connection string.
+   - `ADMIN_EMAIL`, `ADMIN_PASSWORD`: the admin login. Use a new, strong password, not the local test one.
+3. Deploy. Each start runs migrations and creates or updates the admin login. Then open
+   `https://<your-service>.onrender.com/admin`.
+4. Optional: set `BLUMEN_DEMO_DATA=true` before the first deploy to fill the empty database with the
+   synthetic demo data. Demo users sign in to the API with the password `password`, so leave it off
+   for anything beyond a demo.
+
+Free-plan limits to know:
+- The service sleeps after 15 minutes without requests, and the next request takes about a minute.
+  While it sleeps, the expiry job doesn't run; it catches up as soon as the service wakes. A free
+  uptime pinger hitting `/up` every 10 minutes keeps it awake (one service fits in the 750 free hours).
+- Nothing written to the container's disk survives a restart; everything lives in Postgres.
+- Render deploys what is on GitHub (the `main` branch by default), so merge and push before deploying.
+
 ## Configuration
 
 - `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`: the admin login created by `db:seed`. The values in

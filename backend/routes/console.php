@@ -22,4 +22,14 @@ Artisan::command('alerts:expire', function () {
     $this->info("Expired {$count} alert(s) with no update for {$minutes} minutes.");
 })->purpose('Expire active alerts that stopped updating, and delete their location');
 
+Artisan::command('blumen:demo-if-empty', function () {
+    if (\App\Models\User::exists()) {
+        $this->info('Users already exist, so no demo data was added.');
+
+        return;
+    }
+
+    $this->call('db:seed', ['--class' => \Database\Seeders\DemoSeeder::class, '--force' => true]);
+})->purpose('Add the synthetic demo data, but only to an empty database');
+
 Schedule::command('alerts:expire')->everyMinute()->withoutOverlapping();
