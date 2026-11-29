@@ -1,6 +1,8 @@
 package com.blumen.app.ui.alert
 
 import androidx.compose.foundation.background
+import com.blumen.app.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -58,10 +60,11 @@ fun PinPad(
         }
     }
 
+    val progressDesc = stringResource(R.string.pin_progress, digits.length)
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(title, style = MaterialTheme.typography.titleMedium)
         Row(
-            Modifier.semantics { contentDescription = "${digits.length} of 4 digits entered" },
+            Modifier.semantics { contentDescription = progressDesc },
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             repeat(4) { i ->
@@ -79,7 +82,7 @@ fun PinPad(
         }
         // Plain correction, never alarm: no red here even though we're in the alert flow.
         Text(
-            if (wrong) "That PIN didn't match. Try again." else " ",
+            if (wrong) stringResource(R.string.pin_wrong) else " ",
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
         )
@@ -93,7 +96,7 @@ fun PinPad(
                             onClick = { digits = digits.dropLast(1); wrong = false },
                             modifier = Modifier.weight(1f).heightIn(min = 56.dp),
                             shape = MaterialTheme.shapes.small,
-                        ) { Icon(Icons.AutoMirrored.Outlined.Backspace, contentDescription = "Delete digit") }
+                        ) { Icon(Icons.AutoMirrored.Outlined.Backspace, contentDescription = stringResource(R.string.pin_delete)) }
                         else -> OutlinedButton(
                             onClick = { press(key) },
                             modifier = Modifier.weight(1f).heightIn(min = 56.dp),

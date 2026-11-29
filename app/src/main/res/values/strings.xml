@@ -1,5 +1,166 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    English: the fallback for any phone language without a translation.
+    Translations: values-sq (Albanian), values-mk (Macedonian), and one shared BCMS text in
+    values-bs, values-hr, values-b+sr+Latn, values-sr and values-b+cnr.
+    Placeholders written as %1$s inside a sentence are measurements; the app sets them in the
+    measuring face. Keep the plain, no-blame tone in every language.
+-->
 <resources>
-    <string name="app_label">b.lumen</string>
+    <string name="app_label" translatable="false">b.lumen</string>
     <string name="calculator_label">Calculator</string>
+    <string name="calculator_error">Error</string>
+
+    <!-- Navigation -->
+    <string name="tab_home">Home</string>
+    <string name="tab_mentors">Mentors</string>
+    <string name="tab_circles">Circles</string>
+    <string name="tab_me">Me</string>
+
+    <!-- Home -->
+    <string name="home_greeting">Good evening, %1$s</string>
+    <string name="home_send_alert">Send alert</string>
+    <string name="home_send_hint">Tap · 7 s to cancel</string>
+    <string name="home_session">Session with mentor %1$s</string>
+    <string name="home_session_detail">%1$s · Video · 45 min</string>
+    <string name="home_walk">Walk me home</string>
+    <string name="home_fake_call">Fake call</string>
+    <string name="home_bt_off_desc">Bluetooth is off. Nearby helpers can\'t be reached.</string>
+    <string name="home_bt_off">Bluetooth is off</string>
+    <string name="home_bt_turn_on">Turn on Bluetooth</string>
+    <string name="home_no_helpers">No helpers nearby yet</string>
+    <plurals name="home_helpers_desc">
+        <item quantity="one">%1$d helper phone within %2$d metres.</item>
+        <item quantity="other">%1$d helper phones within %2$d metres.</item>
+    </plurals>
+    <plurals name="home_helpers_label">
+        <item quantity="one">helper phone within %1$d m</item>
+        <item quantity="other">helper phones within %1$d m</item>
+    </plurals>
+    <string name="readout_bt_on">Bluetooth on</string>
+    <string name="readout_nearest">Nearest %1$d m</string>
+    <string name="readout_location">Location shared only in an alert</string>
+    <string name="helping_on">You\'re helping nearby</string>
+    <string name="helping_paused">Helping is paused</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+
+    <!-- Countdown -->
+    <string name="countdown_title">Sending alert in</string>
+    <plurals name="countdown_seconds_desc">
+        <item quantity="one">%1$d second until your alert is sent</item>
+        <item quantity="other">%1$d seconds until your alert is sent</item>
+    </plurals>
+    <plurals name="countdown_reach">
+        <item quantity="one">It goes to %1$d helper nearby and your circles. Your location is shared until you end it.</item>
+        <item quantity="other">It goes to %1$d helpers nearby and your circles. Your location is shared until you end it.</item>
+    </plurals>
+    <string name="countdown_reach_none">It goes to your circles and any helper who comes in range. Your location is shared until you end it.</string>
+    <string name="countdown_send_now">Send now</string>
+    <string name="countdown_cancel_pin">Cancel with PIN</string>
+    <string name="countdown_pin_title">Enter your PIN to cancel</string>
+
+    <!-- PIN pad -->
+    <string name="pin_progress">%1$d of 4 digits entered</string>
+    <string name="pin_wrong">That PIN didn\'t match. Try again.</string>
+    <string name="pin_delete">Delete digit</string>
+
+    <!-- Sent -->
+    <string name="sent_title">Your alert is out</string>
+    <string name="sent_status_desc">%1$d phones reached, %2$d on the way</string>
+    <string name="sent_reached">phones reached</string>
+    <string name="sent_on_way">on the way</string>
+    <string name="sent_location">Your location is shared with responders and your circles until you end the alert.</string>
+    <string name="sent_call">Call 112</string>
+    <string name="sent_end">I\'m safe, end alert</string>
+    <string name="sent_end_pin">Enter your PIN to end the alert</string>
+    <string name="sent_keep">Keep the alert on</string>
+    <string name="sent_responders">Responders</string>
+    <string name="sent_waiting">Waiting for helpers to answer…</string>
+    <string name="sent_helper">Helper %1$s</string>
+    <string name="sent_coming">%1$s away · on the way</string>
+    <string name="sent_not_coming">%1$s away · can\'t come right now</string>
+    <string name="meters">%1$d m</string>
+
+    <!-- Mentors -->
+    <string name="mentors_next">Next session</string>
+    <string name="mentors_next_detail">%1$s today · Video · 45 min</string>
+    <string name="filter_all">All</string>
+    <string name="filter_volunteers">Volunteers</string>
+    <string name="filter_professionals">Professionals</string>
+    <string name="mentor_row">%1$s · next %2$s</string>
+    <string name="mentor_requested_short">Requested</string>
+    <string name="mentor_volunteer">Volunteer</string>
+    <string name="mentor_volunteer_long">Volunteer, vetted by the b.lumen team</string>
+    <string name="mentor_pro_long">%1$s from a partner organisation</string>
+    <string name="mentor_talks">Talks about</string>
+    <string name="mentor_next_free">Next free: %1$s</string>
+    <string name="mentor_request">Request a session</string>
+    <string name="mentor_requested">Requested · the mentor will confirm a time</string>
+    <string name="role_counsellor">Counsellor</string>
+    <string name="role_safety_trainer">Safety trainer</string>
+    <string name="topic_walking_home">Walking home at night</string>
+    <string name="topic_moving">Moving to Prishtina</string>
+    <string name="topic_after_fear">After a frightening experience</string>
+    <string name="topic_anxiety">Anxiety</string>
+    <string name="topic_university">Starting university</string>
+    <string name="topic_dorm">Dorm life</string>
+    <string name="topic_transport">Confidence on public transport</string>
+    <string name="topic_self_defence">Self-defence basics</string>
+    <string name="topic_online">Online harassment</string>
+    <string name="topic_privacy">Privacy settings</string>
+
+    <!-- Circles -->
+    <string name="circles_intro">Women you choose. Your circles hear about your alerts first. You can leave a circle anytime.</string>
+    <string name="circles_empty">No circles yet. Start one with the people you trust.</string>
+    <plurals name="circle_members">
+        <item quantity="one">%1$s member</item>
+        <item quantity="other">%1$s members</item>
+    </plurals>
+    <string name="circles_start">Start a circle</string>
+    <string name="circle_members_title">Members</string>
+    <string name="circle_just_you">Just you so far.</string>
+    <string name="circle_leave">Leave this circle</string>
+    <string name="circle_name">Circle name</string>
+    <string name="circle_invite_later">You can invite people after it\'s created.</string>
+    <string name="circle_create">Create circle</string>
+    <string name="demo_circle_family">Family</string>
+    <string name="demo_circle_dorm">Dorm floor 4</string>
+    <string name="demo_circle_book">Thursday book club</string>
+    <string name="demo_member_mom">Mom</string>
+    <string name="demo_member_aunt">Aunt Shpresa</string>
+
+    <!-- Me -->
+    <string name="me_helping">Helping nearby</string>
+    <string name="me_section_safety">Safety</string>
+    <string name="me_help_title">Help women nearby</string>
+    <string name="me_help_desc">Get alerts from women close to you. Pause anytime.</string>
+    <string name="me_discreet_title">Discreet Home</string>
+    <string name="me_discreet_desc">Send alert shows as a normal list row</string>
+    <string name="me_calc_title">Look like a calculator</string>
+    <string name="me_calc_on">On · open b.lumen by typing your PIN, then =</string>
+    <string name="me_calc_off">Icon and name change to Calculator</string>
+    <string name="me_pin_title">Cancel PIN</string>
+    <string name="me_pin_default">Not set yet · demo PIN in use</string>
+    <string name="me_pin_set">Set · stops an alert during the countdown</string>
+    <string name="me_section_privacy">Privacy</string>
+    <string name="me_location_title">Your location</string>
+    <string name="me_location_desc">Shared only during an alert, with helpers who respond and your circles.</string>
+    <string name="me_bt_title">Bluetooth</string>
+    <string name="me_bt_desc">Lets nearby phones reach you without the internet</string>
+    <string name="me_language_title">Language</string>
+    <string name="me_language_system">Phone language</string>
+    <string name="me_version">Version %1$s</string>
+    <string name="calc_sheet_body">b.lumen\'s icon and name change to Calculator, and it opens as a working calculator. To get back in, type your 4-digit PIN and press =.</string>
+    <string name="calc_sheet_note">Your phone may take a few seconds to show the new icon, and a home-screen shortcut may need adding again. In Settings › Apps the app is still listed as b.lumen.</string>
+    <string name="calc_sheet_set_pin">Set my PIN first</string>
+    <string name="calc_sheet_turn_on">Turn on</string>
+    <string name="pin_sheet_title">Set your cancel PIN</string>
+    <string name="pin_sheet_body">4 digits. You\'ll enter it to stop an alert during the 7-second countdown.</string>
+    <string name="pin_new">New PIN</string>
+    <string name="pin_repeat">Repeat PIN</string>
+    <string name="pin_mismatch">The two PINs don\'t match. Try again.</string>
+    <string name="pin_save">Save PIN</string>
+
+    <string name="placeholder_next">%1$s is coming next</string>
 </resources>

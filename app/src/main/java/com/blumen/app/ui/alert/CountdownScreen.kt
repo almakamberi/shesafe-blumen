@@ -1,6 +1,9 @@
 package com.blumen.app.ui.alert
 
 import android.provider.Settings
+import com.blumen.app.R
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -103,8 +106,9 @@ fun CountdownScreen(
             .padding(horizontal = BlumenSpace.Gutter, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(BlumenSpace.Gap),
     ) {
-        Text("Sending alert in", style = MaterialTheme.typography.headlineSmall)
+        Text(stringResource(R.string.countdown_title), style = MaterialTheme.typography.headlineSmall)
 
+        val secondsDesc = pluralStringResource(R.plurals.countdown_seconds_desc, left, left)
         Text(
             "$left",
             style = MeasureStyle.Hero.copy(
@@ -113,7 +117,7 @@ fun CountdownScreen(
             ),
             color = BlumenColors.Alert,
             modifier = Modifier.semantics {
-                contentDescription = "$left seconds until your alert is sent"
+                contentDescription = secondsDesc
                 liveRegion = LiveRegionMode.Polite
             },
         )
@@ -125,8 +129,8 @@ fun CountdownScreen(
         }
 
         Text(
-            if (helpersNearby > 0) "It goes to $helpersNearby helpers nearby and your circles. Your location is shared until you end it."
-            else "It goes to your circles and any helper who comes in range. Your location is shared until you end it.",
+            if (helpersNearby > 0) pluralStringResource(R.plurals.countdown_reach, helpersNearby, helpersNearby)
+            else stringResource(R.string.countdown_reach_none),
             style = MaterialTheme.typography.bodyLarge,
             color = BlumenColors.InkMuted,
         )
@@ -145,18 +149,18 @@ fun CountdownScreen(
                     contentColor = BlumenColors.Ground,
                 ),
             ) {
-                Text("Send now", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold))
+                Text(stringResource(R.string.countdown_send_now), style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold))
             }
             OutlinedButton(
                 onClick = { enteringPin = true },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
                 shape = MaterialTheme.shapes.small,
             ) {
-                Text("Cancel with PIN", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.countdown_cancel_pin), style = MaterialTheme.typography.titleMedium)
             }
         } else {
             PinPad(
-                title = "Enter your PIN to cancel",
+                title = stringResource(R.string.countdown_pin_title),
                 onEntered = { pin ->
                     val ok = checkPin(pin)
                     if (ok) onCancelled()
@@ -171,7 +175,7 @@ fun CountdownScreen(
                     containerColor = BlumenColors.Alert,
                     contentColor = BlumenColors.Ground,
                 ),
-            ) { Text("Send now", style = MaterialTheme.typography.titleMedium) }
+            ) { Text(stringResource(R.string.countdown_send_now), style = MaterialTheme.typography.titleMedium) }
         }
     }
 }

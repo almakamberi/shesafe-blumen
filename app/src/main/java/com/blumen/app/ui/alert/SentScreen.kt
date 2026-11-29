@@ -1,6 +1,9 @@
 package com.blumen.app.ui.alert
 
 import android.content.Intent
+import com.blumen.app.ui.components.measured
+import com.blumen.app.R
+import androidx.compose.ui.res.stringResource
 import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -63,6 +66,7 @@ fun SentScreen(
     val view = LocalView.current
     var ending by rememberSaveable { mutableStateOf(false) }
     val coming = alert.responders.count { it.coming }
+    val statusDesc = stringResource(R.string.sent_status_desc, alert.reached, coming)
 
     DisposableEffect(Unit) {
         view.keepScreenOn = true
@@ -77,9 +81,9 @@ fun SentScreen(
             delay(350)
             alert.reached += 1
             when (alert.reached) {
-                6 -> alert.responders.add(Responder("Helper K7", 140, coming = true))
-                11 -> alert.responders.add(Responder("Helper R2", 320, coming = true))
-                13 -> alert.responders.add(Responder("Helper M4", 510, coming = false))
+                6 -> alert.responders.add(Responder("K7", 140, coming = true))
+                11 -> alert.responders.add(Responder("R2", 320, coming = true))
+                13 -> alert.responders.add(Responder("M4", 510, coming = false))
             }
         }
     }
@@ -94,7 +98,7 @@ fun SentScreen(
         verticalArrangement = Arrangement.spacedBy(BlumenSpace.Gap),
     ) {
         Text(
-            "Your alert is out",
+            stringResource(R.string.sent_title),
             style = MaterialTheme.typography.headlineSmall,
             modifier = Modifier.semantics { heading() },
         )
@@ -104,18 +108,18 @@ fun SentScreen(
             Modifier
                 .fillMaxWidth()
                 .semantics(mergeDescendants = true) {
-                    contentDescription = "${alert.reached} phones reached, $coming on the way"
+                    contentDescription = statusDesc
                     liveRegion = LiveRegionMode.Polite
                 },
             horizontalArrangement = Arrangement.spacedBy(32.dp),
         ) {
             Column {
                 Text("${alert.reached}", style = MeasureStyle.Hero)
-                Text("phones reached", style = MaterialTheme.typography.bodySmall, color = BlumenColors.InkMuted)
+                Text(stringResource(R.string.sent_reached), style = MaterialTheme.typography.bodySmall, color = BlumenColors.InkMuted)
             }
             Column {
                 Text("$coming", style = MeasureStyle.Hero, color = if (coming > 0) BlumenColors.Ink else BlumenColors.InkMuted)
-                Text("on the way", style = MaterialTheme.typography.bodySmall, color = BlumenColors.InkMuted)
+                Text(stringResource(R.string.sent_on_way), style = MaterialTheme.typography.bodySmall, color = BlumenColors.InkMuted)
             }
         }
 
@@ -123,7 +127,7 @@ fun SentScreen(
         DataField(helpers = alert.reached, active = true, modifier = Modifier.fillMaxWidth().height(96.dp))
 
         Text(
-            "Your location is shared with responders and your circles until you end the alert.",
+            stringResource(R.string.sent_location),
             style = MaterialTheme.typography.bodyMedium,
             color = BlumenColors.InkMuted,
         )
@@ -137,16 +141,16 @@ fun SentScreen(
             ) {
                 Icon(Icons.Outlined.Call, contentDescription = null)
                 Spacer(Modifier.padding(start = 12.dp))
-                Text("Call 112", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold))
+                Text(stringResource(R.string.sent_call), style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold))
             }
             OutlinedButton(
                 onClick = { ending = true },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
                 shape = MaterialTheme.shapes.small,
-            ) { Text("I'm safe, end alert", style = MaterialTheme.typography.titleMedium) }
+            ) { Text(stringResource(R.string.sent_end), style = MaterialTheme.typography.titleMedium) }
         } else {
             PinPad(
-                title = "Enter your PIN to end the alert",
+                title = stringResource(R.string.sent_end_pin),
                 onEntered = { pin ->
                     val ok = checkPin(pin)
                     if (ok) onEnded()
@@ -157,15 +161,15 @@ fun SentScreen(
                 onClick = { ending = false },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
                 shape = MaterialTheme.shapes.small,
-            ) { Text("Keep the alert on", style = MaterialTheme.typography.titleMedium) }
+            ) { Text(stringResource(R.string.sent_keep), style = MaterialTheme.typography.titleMedium) }
         }
 
         Column {
-            SectionLabel("Responders")
+            SectionLabel(stringResource(R.string.sent_responders))
             ListTop()
             if (alert.responders.isEmpty()) {
                 Text(
-                    "Waiting for helpers to answer…",
+                    stringResource(R.string.sent_waiting),
                     style = MaterialTheme.typography.bodyLarge,
                     color = BlumenColors.InkMuted,
                     modifier = Modifier.padding(vertical = 16.dp),
@@ -173,12 +177,12 @@ fun SentScreen(
             }
             alert.responders.forEach { r ->
                 ListRow(
-                    headline = r.pseudonym,
-                    supporting = buildAnnotatedString {
-                        withStyle(MeasureStyle.Row.toSpanStyle()) { append("${r.meters} m") }
-                        append(if (r.coming) " away · on the way" else " away · can't come right now")
-                    },
-                    leading = { Initials(r.pseudonym.removePrefix("Helper ")) },
+                    headline = stringResource(R.string.sent_helper, r.pseudonym),
+                    supporting = measured(
+                        if (r.coming) R.string.sent_coming else R.string.sent_not_coming,
+                        stringResource(R.string.meters, r.meters),
+                    ),
+                    leading = { Initials(r.pseudonym) },
                     onClick = null,
                     trailing = null,
                 )

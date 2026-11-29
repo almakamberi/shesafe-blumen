@@ -70,7 +70,8 @@ Open decisions:
 - Name: **b.lumen** ("be enlightened").
 - The app must look ordinary and discreet, not like a panic app, when the screen is visible to others.
 - The app icon is discreet, and notification text is neutral and reveals nothing.
-- All copy is in plain English: "Send alert", "I'm safe", "Call 112". It never shames or blames.
+- Copy is plain and short in every language: "Send alert", "I'm safe", "Call 112". It never shames or blames.
+- Languages: English (fallback), Albanian (sq), Macedonian (mk, Cyrillic), and one shared BCMS text (Latin script, ijekavian) offered as Bosnian, Croatian, Montenegrin and Serbian. Translations are machine-drafted and need a native-speaker check.
 - Alarming red appears only inside the alert flow.
 - Palette and logo are **not final**. The first logos were rejected and the user is choosing between 8 palettes. All colour must come from swappable design tokens defined in one place. Current placeholders: navy #0F2A4A, teal #0E9F9A, alert red #C8352D, muted #5B6B7F, line #D8E0EA, background #F3F6FA, with Public Sans as the font.
 - No legal sections in docs or screens.
@@ -98,4 +99,4 @@ Open decisions:
 - Colour is never the only carrier of meaning: always add text or an icon.
 - Screen orientation is never locked, every control has a screen-reader label, and focus is always visible.
 - Trauma-informed design (Cornell trauma-informed computing) and design for stress (NN/g heuristics, Smashing "Designing for stress and emergency"): familiar patterns only, no hidden gestures, few words.
-- All UI copy is in English.
+- The app follows the phone language or her choice in Me › Language; the calculator disguise is translated too.

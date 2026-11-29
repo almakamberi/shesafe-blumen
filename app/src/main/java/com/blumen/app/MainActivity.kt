@@ -1,6 +1,9 @@
 package com.blumen.app
 
 import android.content.Intent
+import android.content.Context
+import androidx.annotation.StringRes
+import androidx.compose.ui.res.stringResource
 import android.os.Bundle
 import android.provider.Settings
 import android.view.WindowManager
@@ -46,6 +49,8 @@ import com.blumen.app.ui.theme.BlumenColors
 import com.blumen.app.ui.theme.BlumenTheme
 
 class MainActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(Language.wrap(newBase))
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -62,11 +67,11 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private enum class Tab(val label: String, val icon: ImageVector) {
-    Home("Home", Icons.Outlined.Home),
-    Mentors("Mentors", Icons.Outlined.School),
-    Circles("Circles", Icons.Outlined.Groups),
-    Me("Me", Icons.Outlined.AccountCircle),
+private enum class Tab(@StringRes val label: Int, val icon: ImageVector) {
+    Home(R.string.tab_home, Icons.Outlined.Home),
+    Mentors(R.string.tab_mentors, Icons.Outlined.School),
+    Circles(R.string.tab_circles, Icons.Outlined.Groups),
+    Me(R.string.tab_me, Icons.Outlined.AccountCircle),
 }
 
 @Composable
@@ -80,7 +85,7 @@ private fun BlumenApp(demo: String? = null, startTab: String? = null) {
     }
     val context = LocalContext.current
     val app = remember {
-        AppState(context.applicationContext).apply {
+        AppState(context).apply {
             helping = base.helping
             discreet = base.discreet
         }
@@ -138,7 +143,7 @@ private fun BlumenApp(demo: String? = null, startTab: String? = null) {
                             selected = tab == t,
                             onClick = { tab = t },
                             icon = { Icon(t.icon, contentDescription = null) },
-                            label = { Text(t.label) },
+                            label = { Text(stringResource(t.label)) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = BlumenColors.Ground,
                                 indicatorColor = BlumenColors.Ink,

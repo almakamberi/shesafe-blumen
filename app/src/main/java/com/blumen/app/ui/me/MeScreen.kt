@@ -1,6 +1,15 @@
 package com.blumen.app.ui.me
 
 import android.content.Intent
+import com.blumen.app.Language
+import com.blumen.app.AppLanguage
+import androidx.compose.runtime.remember
+import androidx.compose.material3.RadioButton
+import androidx.compose.material.icons.outlined.Language
+import android.app.Activity
+import com.blumen.app.ui.components.measured
+import com.blumen.app.R
+import androidx.compose.ui.res.stringResource
 import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -65,6 +74,7 @@ import com.blumen.app.ui.theme.MeasureStyle
 fun MeScreen(app: AppState, firstName: String, contentPadding: PaddingValues) {
     val context = LocalContext.current
     var settingPin by rememberSaveable { mutableStateOf(false) }
+    var choosingLanguage by rememberSaveable { mutableStateOf(false) }
     var confirmingDisguise by rememberSaveable { mutableStateOf(false) }
     // Set when she asked for the disguise but still had the demo PIN: turn it on after saving her own.
     var disguiseAfterPin by rememberSaveable { mutableStateOf(false) }
@@ -77,13 +87,13 @@ fun MeScreen(app: AppState, firstName: String, contentPadding: PaddingValues) {
             .padding(horizontal = BlumenSpace.Gutter),
         verticalArrangement = Arrangement.spacedBy(BlumenSpace.Gap),
     ) {
-        ScreenTitle("Me")
+        ScreenTitle(stringResource(R.string.tab_me))
 
         Column {
             ListTop()
             ListRow(
                 headline = firstName,
-                supporting = if (app.helping) "Helping nearby" else "Helping is paused",
+                supporting = stringResource(if (app.helping) R.string.me_helping else R.string.helping_paused),
                 leading = { Initials(firstName) },
                 onClick = null,
                 trailing = null,
@@ -91,60 +101,68 @@ fun MeScreen(app: AppState, firstName: String, contentPadding: PaddingValues) {
         }
 
         Column {
-            SectionLabel("Safety")
+            SectionLabel(stringResource(R.string.me_section_safety))
             ListTop()
             SwitchRow(
-                headline = "Help women nearby",
-                supporting = "Get alerts from women close to you. Pause anytime.",
+                headline = stringResource(R.string.me_help_title),
+                supporting = stringResource(R.string.me_help_desc),
                 icon = { RowIcon(Icons.Outlined.VolunteerActivism) },
                 checked = app.helping,
                 onChange = { app.helping = it },
             )
             SwitchRow(
-                headline = "Discreet Home",
-                supporting = "Send alert shows as a normal list row",
+                headline = stringResource(R.string.me_discreet_title),
+                supporting = stringResource(R.string.me_discreet_desc),
                 icon = { RowIcon(Icons.Outlined.VisibilityOff) },
                 checked = app.discreet,
                 onChange = { app.discreet = it },
             )
             SwitchRow(
-                headline = "Look like a calculator",
-                supporting = if (app.disguised) "On · open b.lumen by typing your PIN, then =" else "Icon and name change to Calculator",
+                headline = stringResource(R.string.me_calc_title),
+                supporting = stringResource(if (app.disguised) R.string.me_calc_on else R.string.me_calc_off),
                 icon = { RowIcon(Icons.Outlined.Calculate) },
                 checked = app.disguised,
                 onChange = { on -> if (on) confirmingDisguise = true else app.changeDisguise(false) },
             )
             ListRow(
-                headline = "Cancel PIN",
-                supporting = if (app.pinIsDefault) "Not set yet · demo PIN in use" else "Set · stops an alert during the countdown",
+                headline = stringResource(R.string.me_pin_title),
+                supporting = stringResource(if (app.pinIsDefault) R.string.me_pin_default else R.string.me_pin_set),
                 leading = { RowIcon(Icons.Outlined.Lock) },
                 onClick = { settingPin = true },
             )
         }
 
         Column {
-            SectionLabel("Privacy")
+            SectionLabel(stringResource(R.string.me_section_privacy))
             ListTop()
             ListRow(
-                headline = "Your location",
-                supporting = "Shared only during an alert, with helpers who respond and your circles.",
+                headline = stringResource(R.string.me_location_title),
+                supporting = stringResource(R.string.me_location_desc),
                 leading = { RowIcon(Icons.Outlined.LocationOn) },
                 onClick = null,
                 trailing = null,
             )
             ListRow(
-                headline = "Bluetooth",
-                supporting = "Lets nearby phones reach you without the internet",
+                headline = stringResource(R.string.me_bt_title),
+                supporting = stringResource(R.string.me_bt_desc),
                 leading = { RowIcon(Icons.Outlined.Bluetooth) },
                 onClick = { context.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) },
             )
         }
 
+        Column {
+            ListTop()
+            val language = remember { Language.current(context) }
+            ListRow(
+                headline = stringResource(R.string.me_language_title),
+                supporting = if (language == AppLanguage.System) stringResource(R.string.me_language_system) else language.nativeName,
+                leading = { RowIcon(Icons.Outlined.Language) },
+                onClick = { choosingLanguage = true },
+            )
+        }
+
         Text(
-            buildAnnotatedString {
-                append("Version ")
-                withStyle(MeasureStyle.Row.toSpanStyle()) { append(BuildConfig.VERSION_NAME) }
-            },
+            measured(R.string.me_version, BuildConfig.VERSION_NAME),
             style = MaterialTheme.typography.bodyMedium,
             color = BlumenColors.InkMuted,
         )
@@ -158,6 +176,15 @@ fun MeScreen(app: AppState, firstName: String, contentPadding: PaddingValues) {
                 settingPin = false
                 if (disguiseAfterPin) { disguiseAfterPin = false; app.changeDisguise(true) }
             })
+        }
+    }
+
+    if (choosingLanguage) {
+        ModalBottomSheet(onDismissRequest = { choosingLanguage = false }, containerColor = BlumenColors.Raised) {
+            LanguageSheet(
+                current = Language.current(context),
+                onPick = { choosingLanguage = false; Language.set(context as Activity, it) },
+            )
         }
     }
 
@@ -205,20 +232,45 @@ private fun SwitchRow(
 }
 
 @Composable
+private fun LanguageSheet(current: AppLanguage, onPick: (AppLanguage) -> Unit) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = BlumenSpace.Gutter)
+            .navigationBarsPadding()
+            .padding(bottom = 16.dp),
+    ) {
+        Text(
+            stringResource(R.string.me_language_title),
+            style = MaterialTheme.typography.headlineSmall,
+            modifier = Modifier.padding(bottom = 8.dp),
+        )
+        ListTop()
+        AppLanguage.entries.forEach { lang ->
+            ListRow(
+                headline = if (lang == AppLanguage.System) stringResource(R.string.me_language_system) else lang.nativeName,
+                leading = { },
+                onClick = { onPick(lang) },
+                trailing = { RadioButton(selected = lang == current, onClick = null) },
+            )
+        }
+    }
+}
+
+@Composable
 private fun DisguiseSheet(needsPin: Boolean, onConfirm: () -> Unit) {
     Column(
         Modifier.fillMaxWidth().padding(horizontal = BlumenSpace.Gutter).navigationBarsPadding().padding(bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Look like a calculator", style = MaterialTheme.typography.headlineSmall)
+        Text(stringResource(R.string.me_calc_title), style = MaterialTheme.typography.headlineSmall)
         Text(
-            "b.lumen's icon and name change to Calculator, and it opens as a working calculator. " +
-                "To get back in, type your 4-digit PIN and press =.",
+            stringResource(R.string.calc_sheet_body),
             style = MaterialTheme.typography.bodyLarge,
         )
         Text(
-            "Your phone may take a few seconds to show the new icon, and a home-screen shortcut may need adding again. " +
-                "In Settings › Apps the app is still listed as b.lumen.",
+            stringResource(R.string.calc_sheet_note),
             style = MaterialTheme.typography.bodyMedium,
             color = BlumenColors.InkMuted,
         )
@@ -228,7 +280,7 @@ private fun DisguiseSheet(needsPin: Boolean, onConfirm: () -> Unit) {
             shape = MaterialTheme.shapes.small,
             colors = ButtonDefaults.buttonColors(containerColor = BlumenColors.Ink, contentColor = BlumenColors.Ground),
         ) {
-            Text(if (needsPin) "Set my PIN first" else "Turn on", style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(if (needsPin) R.string.calc_sheet_set_pin else R.string.calc_sheet_turn_on), style = MaterialTheme.typography.labelLarge)
         }
     }
 }
@@ -251,16 +303,16 @@ private fun PinSheet(onSave: (String) -> Unit) {
             .padding(bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Set your cancel PIN", style = MaterialTheme.typography.headlineSmall)
+        Text(stringResource(R.string.pin_sheet_title), style = MaterialTheme.typography.headlineSmall)
         Text(
-            "4 digits. You'll enter it to stop an alert during the 7-second countdown.",
+            stringResource(R.string.pin_sheet_body),
             style = MaterialTheme.typography.bodyLarge,
             color = BlumenColors.InkMuted,
         )
-        PinField("New PIN", first, imeAction = ImeAction.Next) { first = it }
+        PinField(stringResource(R.string.pin_new), first, imeAction = ImeAction.Next) { first = it }
         PinField(
-            "Repeat PIN", second,
-            error = if (mismatch) "The two PINs don't match. Try again." else null,
+            stringResource(R.string.pin_repeat), second,
+            error = if (mismatch) stringResource(R.string.pin_mismatch) else null,
             imeAction = ImeAction.Done,
             onDone = { if (ready) onSave(first) },
         ) { second = it }
@@ -275,7 +327,7 @@ private fun PinSheet(onSave: (String) -> Unit) {
                 disabledContainerColor = BlumenColors.Rule,
                 disabledContentColor = BlumenColors.InkMuted,
             ),
-        ) { Text("Save PIN", style = MaterialTheme.typography.labelLarge) }
+        ) { Text(stringResource(R.string.pin_save), style = MaterialTheme.typography.labelLarge) }
     }
 }
 

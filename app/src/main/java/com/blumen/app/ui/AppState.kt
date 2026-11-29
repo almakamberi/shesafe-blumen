@@ -1,6 +1,9 @@
 package com.blumen.app.ui
 
 import android.content.Context
+import com.blumen.app.R
+import java.time.DayOfWeek
+import java.time.format.TextStyle
 import com.blumen.app.Prefs
 
 import androidx.compose.runtime.getValue
@@ -50,18 +53,24 @@ class AppState(private val context: Context) {
 
     val requestedMentorIds = mutableStateListOf<String>()
 
+    // Demo content follows the app language: roles, topics and circle names are resources,
+    // weekday names come from the locale. People's names stay as they are.
+    private fun str(id: Int) = context.getString(id)
+    private val locale = context.resources.configuration.locales[0]
+    private fun slot(day: DayOfWeek, time: String) = day.getDisplayName(TextStyle.SHORT, locale) + " " + time
+
     val mentors = listOf(
-        Mentor("drita", "Drita Krasniqi", MentorKind.Volunteer, "Volunteer", listOf("Walking home at night", "Moving to Prishtina"), "Thu 18:00"),
-        Mentor("teuta", "Teuta Berisha", MentorKind.Professional, "Counsellor", listOf("After a frightening experience", "Anxiety"), "Fri 10:30"),
-        Mentor("blerta", "Blerta Gashi", MentorKind.Volunteer, "Volunteer", listOf("Starting university", "Dorm life"), "Sat 12:00"),
-        Mentor("vjosa", "Vjosa Hoxha", MentorKind.Professional, "Safety trainer", listOf("Confidence on public transport", "Self-defence basics"), "Mon 17:00"),
-        Mentor("arberesha", "Arbëresha Morina", MentorKind.Volunteer, "Volunteer", listOf("Online harassment", "Privacy settings"), "Tue 19:30"),
+        Mentor("drita", "Drita Krasniqi", MentorKind.Volunteer, str(R.string.mentor_volunteer), listOf(str(R.string.topic_walking_home), str(R.string.topic_moving)), slot(DayOfWeek.THURSDAY, "18:00")),
+        Mentor("teuta", "Teuta Berisha", MentorKind.Professional, str(R.string.role_counsellor), listOf(str(R.string.topic_after_fear), str(R.string.topic_anxiety)), slot(DayOfWeek.FRIDAY, "10:30")),
+        Mentor("blerta", "Blerta Gashi", MentorKind.Volunteer, str(R.string.mentor_volunteer), listOf(str(R.string.topic_university), str(R.string.topic_dorm)), slot(DayOfWeek.SATURDAY, "12:00")),
+        Mentor("vjosa", "Vjosa Hoxha", MentorKind.Professional, str(R.string.role_safety_trainer), listOf(str(R.string.topic_transport), str(R.string.topic_self_defence)), slot(DayOfWeek.MONDAY, "17:00")),
+        Mentor("arberesha", "Arbëresha Morina", MentorKind.Volunteer, str(R.string.mentor_volunteer), listOf(str(R.string.topic_online), str(R.string.topic_privacy)), slot(DayOfWeek.TUESDAY, "19:30")),
     )
 
     val circles = mutableStateListOf(
-        Circle("family", "Family", listOf("Mom", "Era", "Aunt Shpresa")),
-        Circle("dorm", "Dorm floor 4", listOf("Lira", "Fjolla", "Donika", "Albina", "Rina", "Besa")),
-        Circle("book", "Thursday book club", listOf("Mimoza", "Kaltrina", "Ariana", "Elona", "Valbona")),
+        Circle("family", str(R.string.demo_circle_family), listOf(str(R.string.demo_member_mom), "Era", str(R.string.demo_member_aunt))),
+        Circle("dorm", str(R.string.demo_circle_dorm), listOf("Lira", "Fjolla", "Donika", "Albina", "Rina", "Besa")),
+        Circle("book", str(R.string.demo_circle_book), listOf("Mimoza", "Kaltrina", "Ariana", "Elona", "Valbona")),
     )
 
     fun createCircle(name: String) {

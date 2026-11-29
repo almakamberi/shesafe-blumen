@@ -1,6 +1,12 @@
 package com.blumen.app.ui.mentors
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.ui.platform.LocalContext
+import androidx.annotation.StringRes
+import com.blumen.app.ui.components.buildMeasured
+import com.blumen.app.ui.components.measured
+import com.blumen.app.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -46,7 +52,7 @@ import com.blumen.app.ui.theme.BlumenColors
 import com.blumen.app.ui.theme.BlumenSpace
 import com.blumen.app.ui.theme.MeasureStyle
 
-private enum class Filter(val label: String) { All("All"), Volunteers("Volunteers"), Professionals("Professionals") }
+private enum class Filter(@StringRes val label: Int) { All(R.string.filter_all), Volunteers(R.string.filter_volunteers), Professionals(R.string.filter_professionals) }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -70,17 +76,14 @@ fun MentorsScreen(app: AppState, contentPadding: PaddingValues) {
             .padding(horizontal = BlumenSpace.Gutter),
         verticalArrangement = Arrangement.spacedBy(BlumenSpace.Gap),
     ) {
-        ScreenTitle("Mentors")
+        ScreenTitle(stringResource(R.string.tab_mentors))
 
         Column {
-            SectionLabel("Next session")
+            SectionLabel(stringResource(R.string.mentors_next))
             ListTop()
             ListRow(
-                headline = "Session with mentor Drita",
-                supporting = buildAnnotatedString {
-                    withStyle(MeasureStyle.Row.toSpanStyle()) { append("18:30") }
-                    append(" today · Video · 45 min")
-                },
+                headline = stringResource(R.string.home_session, "Drita"),
+                supporting = measured(R.string.mentors_next_detail, "18:30"),
                 leading = { RowIcon(Icons.Outlined.Event) },
                 onClick = { openId = "drita" },
             )
@@ -92,7 +95,7 @@ fun MentorsScreen(app: AppState, contentPadding: PaddingValues) {
                 FilterChip(
                     selected = filter == f,
                     onClick = { filter = f },
-                    label = { Text(f.label, maxLines = 1, softWrap = false) },
+                    label = { Text(stringResource(f.label), maxLines = 1, softWrap = false) },
                     modifier = Modifier.heightIn(min = 48.dp),
                     colors = FilterChipDefaults.filterChipColors(
                         selectedContainerColor = BlumenColors.Ink,
@@ -110,14 +113,15 @@ fun MentorsScreen(app: AppState, contentPadding: PaddingValues) {
 
         Column {
             ListTop()
+            val rowTemplate = LocalContext.current.resources.getString(R.string.mentor_row)
+            val requestedShort = stringResource(R.string.mentor_requested_short)
             shown.forEach { m ->
                 ListRow(
                     headline = m.name,
                     supporting = buildAnnotatedString {
-                        append(subtitle(m))
-                        append(" · next ")
-                        withStyle(MeasureStyle.Row.toSpanStyle()) { append(m.nextFree) }
-                        if (m.id in app.requestedMentorIds) append(" · Requested")
+                        // Role is plain text; only the time slot is a measurement.
+                        append(buildMeasured(rowTemplate.replace("%1\$s", m.role), arrayOf("", m.nextFree)))
+                        if (m.id in app.requestedMentorIds) append(" · " + requestedShort)
                     },
                     leading = { Initials(m.name) },
                     onClick = { openId = m.id },
@@ -139,10 +143,6 @@ fun MentorsScreen(app: AppState, contentPadding: PaddingValues) {
     }
 }
 
-private fun subtitle(m: Mentor) = when (m.kind) {
-    MentorKind.Volunteer -> "Volunteer"
-    MentorKind.Professional -> m.role
-}
 
 @Composable
 private fun MentorSheet(mentor: Mentor, requested: Boolean, onRequest: () -> Unit) {
@@ -157,21 +157,18 @@ private fun MentorSheet(mentor: Mentor, requested: Boolean, onRequest: () -> Uni
         Text(mentor.name, style = MaterialTheme.typography.headlineSmall)
         Text(
             when (mentor.kind) {
-                MentorKind.Volunteer -> "Volunteer, vetted by the b.lumen team"
-                MentorKind.Professional -> "${mentor.role} from a partner organisation"
+                MentorKind.Volunteer -> stringResource(R.string.mentor_volunteer_long)
+                MentorKind.Professional -> stringResource(R.string.mentor_pro_long, mentor.role)
             },
             style = MaterialTheme.typography.bodyLarge,
             color = BlumenColors.InkMuted,
         )
         Column {
-            SectionLabel("Talks about")
+            SectionLabel(stringResource(R.string.mentor_talks))
             mentor.topics.forEach { Text(it, style = MaterialTheme.typography.bodyLarge) }
         }
         Text(
-            buildAnnotatedString {
-                append("Next free: ")
-                withStyle(MeasureStyle.Row.toSpanStyle()) { append(mentor.nextFree) }
-            },
+            measured(R.string.mentor_next_free, mentor.nextFree),
             style = MaterialTheme.typography.bodyLarge,
         )
         Button(
@@ -186,7 +183,7 @@ private fun MentorSheet(mentor: Mentor, requested: Boolean, onRequest: () -> Uni
                 disabledContentColor = BlumenColors.Ink,
             ),
         ) {
-            Text(if (requested) "Requested · the mentor will confirm a time" else "Request a session", style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(if (requested) R.string.mentor_requested else R.string.mentor_request), style = MaterialTheme.typography.labelLarge)
         }
     }
 }

@@ -58,6 +58,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import com.blumen.app.R
+import com.blumen.app.ui.components.measured
 import com.blumen.app.ui.components.ListRow
 import com.blumen.app.ui.components.RowIcon
 import com.blumen.app.ui.theme.BlumenColors
@@ -86,7 +90,7 @@ fun HomeScreen(
         verticalArrangement = Arrangement.spacedBy(BlumenSpace.Gap),
     ) {
         Text(
-            "Good evening, ${state.firstName}",
+            stringResource(R.string.home_greeting, state.firstName),
             style = MaterialTheme.typography.headlineSmall,
             modifier = Modifier
                 .padding(top = 16.dp)
@@ -103,31 +107,28 @@ fun HomeScreen(
             HorizontalDivider(color = BlumenColors.Rule)
             if (state.discreet) {
                 ListRow(
-                    headline = "Send alert",
-                    supporting = AnnotatedString("Tap · 7 s to cancel"),
+                    headline = stringResource(R.string.home_send_alert),
+                    supporting = AnnotatedString(stringResource(R.string.home_send_hint)),
                     leading = { RowIcon(Icons.Outlined.NotificationsActive) },
                     onClick = onSendAlert,
                 )
             }
             state.nextSession?.let { session ->
                 ListRow(
-                    headline = "Session with mentor ${session.mentorName}",
+                    headline = stringResource(R.string.home_session, session.mentorName),
                     // The time is a measurement, so it keeps the mono face inside the supporting line.
-                    supporting = buildAnnotatedString {
-                        withStyle(MeasureStyle.Row.toSpanStyle()) { append(session.time) }
-                        append(" · ${session.detail}")
-                    },
+                    supporting = measured(R.string.home_session_detail, session.time),
                     leading = { RowIcon(Icons.Outlined.Event) },
                     onClick = onOpenSession,
                 )
             }
             ListRow(
-                headline = "Walk me home",
+                headline = stringResource(R.string.home_walk),
                 leading = { RowIcon(Icons.AutoMirrored.Outlined.DirectionsWalk) },
                 onClick = onWalkMeHome,
             )
             ListRow(
-                headline = "Fake call",
+                headline = stringResource(R.string.home_fake_call),
                 leading = { RowIcon(Icons.Outlined.Call) },
                 onClick = onFakeCall,
             )
@@ -143,9 +144,9 @@ private fun HelperField(state: HomeState, onTurnOnBluetooth: () -> Unit) {
     val fieldHeight = if (compact) BlumenSpace.FieldHeightCompact else BlumenSpace.FieldHeight
 
     val description = when {
-        !state.bluetoothOn -> "Bluetooth is off. Nearby helpers can't be reached."
-        state.helpersNearby == 0 -> "No helpers nearby yet."
-        else -> "${state.helpersNearby} helper phones within ${state.radiusMeters} metres."
+        !state.bluetoothOn -> stringResource(R.string.home_bt_off_desc)
+        state.helpersNearby == 0 -> stringResource(R.string.home_no_helpers)
+        else -> pluralStringResource(R.plurals.home_helpers_desc, state.helpersNearby, state.helpersNearby, state.radiusMeters)
     }
 
     Column(
@@ -173,18 +174,18 @@ private fun HelperField(state: HomeState, onTurnOnBluetooth: () -> Unit) {
             ) {
                 when {
                     !state.bluetoothOn -> {
-                        FieldMessage("Bluetooth is off")
+                        FieldMessage(stringResource(R.string.home_bt_off))
                         OutlinedButton(
                             onClick = onTurnOnBluetooth,
                             modifier = Modifier.heightIn(min = 48.dp),
                             shape = MaterialTheme.shapes.small,
-                        ) { Text("Turn on Bluetooth") }
+                        ) { Text(stringResource(R.string.home_bt_turn_on)) }
                     }
-                    state.helpersNearby == 0 -> FieldMessage("No helpers nearby yet")
+                    state.helpersNearby == 0 -> FieldMessage(stringResource(R.string.home_no_helpers))
                     else -> Column {
                         Text("${state.helpersNearby}", style = MeasureStyle.Hero)
                         Text(
-                            "helper phones within ${state.radiusMeters} m",
+                            pluralStringResource(R.plurals.home_helpers_label, state.helpersNearby, state.radiusMeters),
                             style = MaterialTheme.typography.bodySmall,
                             color = BlumenColors.InkMuted,
                             modifier = Modifier.padding(top = 6.dp),
@@ -215,13 +216,13 @@ private fun Readout(state: HomeState) {
     ) {
         // The field above already says when Bluetooth is off; don't repeat it.
         if (state.bluetoothOn) {
-            Text("Bluetooth on", style = MeasureStyle.Readout, color = BlumenColors.InkMuted)
+            Text(stringResource(R.string.readout_bt_on), style = MeasureStyle.Readout, color = BlumenColors.InkMuted)
         }
         state.nearestHelperMeters?.let {
-            Text("Nearest $it m", style = MeasureStyle.Readout, color = BlumenColors.InkMuted)
+            Text(stringResource(R.string.readout_nearest, it), style = MeasureStyle.Readout, color = BlumenColors.InkMuted)
         }
         // States the policy, not a claim: the count is a server estimate, so "private" would be untrue.
-        Text("Location shared only in an alert", style = MeasureStyle.Readout, color = BlumenColors.InkMuted)
+        Text(stringResource(R.string.readout_location), style = MeasureStyle.Readout, color = BlumenColors.InkMuted)
     }
 }
 
@@ -238,8 +239,8 @@ private fun SendAlertSlab(onSendAlert: () -> Unit) {
         contentPadding = PaddingValues(horizontal = 22.dp),
     ) {
         Column(Modifier.fillMaxWidth()) {
-            Text("Send alert", style = MaterialTheme.typography.titleLarge)
-            Text("Tap · 7 s to cancel", style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(R.string.home_send_alert), style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.home_send_hint), style = MaterialTheme.typography.bodyMedium)
         }
     }
 }
@@ -248,7 +249,7 @@ private fun SendAlertSlab(onSendAlert: () -> Unit) {
 private fun HelperStatus(helping: Boolean, onTogglePause: () -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(
-            if (helping) "You're helping nearby" else "Helping is paused",
+            stringResource(if (helping) R.string.helping_on else R.string.helping_paused),
             style = MaterialTheme.typography.bodyLarge,
             modifier = Modifier.weight(1f),
         )
@@ -258,7 +259,7 @@ private fun HelperStatus(helping: Boolean, onTogglePause: () -> Unit) {
             modifier = Modifier.heightIn(min = 48.dp),
             contentPadding = PaddingValues(start = 12.dp, end = 0.dp),
         ) {
-            Text(if (helping) "Pause" else "Resume", style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(if (helping) R.string.action_pause else R.string.action_resume), style = MaterialTheme.typography.labelLarge)
         }
     }
 }

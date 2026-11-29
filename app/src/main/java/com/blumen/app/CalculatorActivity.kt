@@ -1,6 +1,8 @@
 package com.blumen.app
 
 import android.content.Intent
+import android.content.Context
+import androidx.compose.ui.res.stringResource
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -46,6 +48,8 @@ import java.math.RoundingMode
  * (a disguise must not follow the brand tokens).
  */
 class CalculatorActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(Language.wrap(newBase))
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -70,6 +74,7 @@ private val Fg = Color(0xFFF2F2F2)
 
 @Composable
 private fun Calculator(onUnlock: (String) -> Boolean) {
+    val errorText = stringResource(R.string.calculator_error)
     var input by rememberSaveable { mutableStateOf("") }
     var result by rememberSaveable { mutableStateOf("") }
 
@@ -79,10 +84,10 @@ private fun Calculator(onUnlock: (String) -> Boolean) {
             "⌫" -> input = input.dropLast(1)
             "=" -> {
                 if (onUnlock(input)) { input = ""; result = ""; return }
-                result = evaluate(input) ?: "Error"
+                result = evaluate(input) ?: errorText
             }
             else -> {
-                if (result.isNotEmpty() && result != "Error" && k[0] in OPS) { input = result }
+                if (result.isNotEmpty() && result != errorText && k[0] in OPS) { input = result }
                 else if (result.isNotEmpty()) { input = "" }
                 result = ""
                 if (k[0] in OPS && (input.isEmpty() || input.last() in OPS)) return

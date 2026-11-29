@@ -1,6 +1,10 @@
 package com.blumen.app.ui.circles
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.ui.platform.LocalContext
+import com.blumen.app.ui.components.buildMeasured
+import com.blumen.app.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -65,9 +69,9 @@ fun CirclesScreen(app: AppState, contentPadding: PaddingValues) {
             .padding(horizontal = BlumenSpace.Gutter),
         verticalArrangement = Arrangement.spacedBy(BlumenSpace.Gap),
     ) {
-        ScreenTitle("Circles")
+        ScreenTitle(stringResource(R.string.tab_circles))
         Text(
-            "Women you choose. Your circles hear about your alerts first. You can leave a circle anytime.",
+            stringResource(R.string.circles_intro),
             style = MaterialTheme.typography.bodyLarge,
             color = BlumenColors.InkMuted,
         )
@@ -76,7 +80,7 @@ fun CirclesScreen(app: AppState, contentPadding: PaddingValues) {
             ListTop()
             if (app.circles.isEmpty()) {
                 Text(
-                    "No circles yet. Start one with the people you trust.",
+                    stringResource(R.string.circles_empty),
                     style = MaterialTheme.typography.bodyLarge,
                     modifier = Modifier.padding(vertical = 16.dp),
                 )
@@ -84,10 +88,10 @@ fun CirclesScreen(app: AppState, contentPadding: PaddingValues) {
             app.circles.forEach { c ->
                 ListRow(
                     headline = c.name,
-                    supporting = buildAnnotatedString {
-                        withStyle(MeasureStyle.Row.toSpanStyle()) { append("${c.members.size}") }
-                        append(if (c.members.size == 1) " member" else " members")
-                    },
+                    supporting = buildMeasured(
+                        LocalContext.current.resources.getQuantityString(R.plurals.circle_members, c.members.size),
+                        arrayOf("${c.members.size}"),
+                    ),
                     leading = { Initials(c.name) },
                     onClick = { openId = c.id },
                 )
@@ -101,7 +105,7 @@ fun CirclesScreen(app: AppState, contentPadding: PaddingValues) {
         ) {
             Icon(Icons.Outlined.Add, contentDescription = null)
             Spacer(Modifier.width(8.dp))
-            Text("Start a circle", style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(R.string.circles_start), style = MaterialTheme.typography.labelLarge)
         }
         Spacer(Modifier.height(8.dp))
     }
@@ -127,10 +131,10 @@ private fun CircleSheet(circle: Circle, onLeave: () -> Unit) {
     ) {
         Text(circle.name, style = MaterialTheme.typography.headlineSmall)
         Column {
-            SectionLabel("Members")
+            SectionLabel(stringResource(R.string.circle_members_title))
             ListTop()
             if (circle.members.isEmpty()) {
-                Text("Just you so far.", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(vertical = 12.dp))
+                Text(stringResource(R.string.circle_just_you), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(vertical = 12.dp))
             }
             circle.members.forEach { name ->
                 ListRow(headline = name, leading = { Initials(name) }, onClick = null, trailing = null)
@@ -138,7 +142,7 @@ private fun CircleSheet(circle: Circle, onLeave: () -> Unit) {
         }
         // Leaving is a normal, guilt-free action: plain text button, no red, no confirmation scolding.
         TextButton(onClick = onLeave, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text("Leave this circle", style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(R.string.circle_leave), style = MaterialTheme.typography.labelLarge)
         }
     }
 }
@@ -151,11 +155,11 @@ private fun CreateCircleSheet(onCreate: (String) -> Unit) {
         Modifier.fillMaxWidth().padding(horizontal = BlumenSpace.Gutter).navigationBarsPadding().imePadding().padding(bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Start a circle", style = MaterialTheme.typography.headlineSmall)
+        Text(stringResource(R.string.circles_start), style = MaterialTheme.typography.headlineSmall)
         OutlinedTextField(
             value = name,
             onValueChange = { name = it.take(40) },
-            label = { Text("Circle name") },
+            label = { Text(stringResource(R.string.circle_name)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
@@ -168,7 +172,7 @@ private fun CreateCircleSheet(onCreate: (String) -> Unit) {
             ),
         )
         Text(
-            "You can invite people after it's created.",
+            stringResource(R.string.circle_invite_later),
             style = MaterialTheme.typography.bodyMedium,
             color = BlumenColors.InkMuted,
         )
@@ -183,6 +187,6 @@ private fun CreateCircleSheet(onCreate: (String) -> Unit) {
                 disabledContainerColor = BlumenColors.Rule,
                 disabledContentColor = BlumenColors.InkMuted,
             ),
-        ) { Text("Create circle", style = MaterialTheme.typography.labelLarge) }
+        ) { Text(stringResource(R.string.circle_create), style = MaterialTheme.typography.labelLarge) }
     }
 }

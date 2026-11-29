@@ -107,7 +107,7 @@ The colour palette and logo are **not final**. All app colours live in one file,
 The app follows WCAG 2.2 AA and trauma-informed design:
 
 - one primary action per screen
-- plain English
+- plain language, in English, Albanian, Macedonian and BCMS (Bosnian, Croatian, Montenegrin, Serbian)
 - touch targets of at least 48 dp
 - no flashing
 - no alarming red outside the alert flow
