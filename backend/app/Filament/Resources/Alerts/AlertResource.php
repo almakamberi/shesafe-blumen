@@ -45,6 +45,16 @@ class AlertResource extends Resource
         return 'alert';
     }
 
+    /** Alert URLs take a numeric id only, so e.g. /alerts/create is a 404, not a database error. */
+    public static function resolveRecordRouteBinding(int|string $key, ?\Closure $modifyQuery = null): ?Model
+    {
+        if (! ctype_digit((string) $key)) {
+            return null;
+        }
+
+        return parent::resolveRecordRouteBinding($key, $modifyQuery);
+    }
+
     public static function canCreate(): bool
     {
         return false;
