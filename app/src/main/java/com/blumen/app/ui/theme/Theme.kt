@@ -39,6 +39,8 @@ private val shapes = Shapes(
     small = RoundedCornerShape(BlumenShape.Corner),
     medium = RoundedCornerShape(BlumenShape.Corner),
     large = RoundedCornerShape(BlumenShape.Corner),
+    // Bottom sheets use extraLarge (top corners only): same 4 dp as everything else.
+    extraLarge = RoundedCornerShape(BlumenShape.Corner),
 )
 
 @Composable

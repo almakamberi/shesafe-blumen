@@ -10,3 +10,4 @@ captures/
 .impeccable/mocks/
 .impeccable/review/
 .impeccable/config.local.json
+.claude/worktrees/

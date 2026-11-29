@@ -58,6 +58,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.blumen.app.ui.components.ListRow
+import com.blumen.app.ui.components.RowIcon
 import com.blumen.app.ui.theme.BlumenColors
 import com.blumen.app.ui.theme.BlumenSpace
 import com.blumen.app.ui.theme.BlumenTheme
@@ -100,7 +102,7 @@ fun HomeScreen(
         Column {
             HorizontalDivider(color = BlumenColors.Rule)
             if (state.discreet) {
-                HomeRow(
+                ListRow(
                     headline = "Send alert",
                     supporting = AnnotatedString("Tap · 7 s to cancel"),
                     leading = { RowIcon(Icons.Outlined.NotificationsActive) },
@@ -108,7 +110,7 @@ fun HomeScreen(
                 )
             }
             state.nextSession?.let { session ->
-                HomeRow(
+                ListRow(
                     headline = "Session with mentor ${session.mentorName}",
                     // The time is a measurement, so it keeps the mono face inside the supporting line.
                     supporting = buildAnnotatedString {
@@ -119,12 +121,12 @@ fun HomeScreen(
                     onClick = onOpenSession,
                 )
             }
-            HomeRow(
+            ListRow(
                 headline = "Walk me home",
                 leading = { RowIcon(Icons.AutoMirrored.Outlined.DirectionsWalk) },
                 onClick = onWalkMeHome,
             )
-            HomeRow(
+            ListRow(
                 headline = "Fake call",
                 leading = { RowIcon(Icons.Outlined.Call) },
                 onClick = onFakeCall,
@@ -175,6 +177,7 @@ private fun HelperField(state: HomeState, onTurnOnBluetooth: () -> Unit) {
                         OutlinedButton(
                             onClick = onTurnOnBluetooth,
                             modifier = Modifier.heightIn(min = 48.dp),
+                            shape = MaterialTheme.shapes.small,
                         ) { Text("Turn on Bluetooth") }
                     }
                     state.helpersNearby == 0 -> FieldMessage("No helpers nearby yet")
@@ -260,47 +263,6 @@ private fun HelperStatus(helping: Boolean, onTogglePause: () -> Unit) {
     }
 }
 
-@Composable
-private fun HomeRow(
-    headline: String,
-    onClick: () -> Unit,
-    leading: @Composable () -> Unit,
-    supporting: AnnotatedString? = null,
-) {
-    Column {
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .heightIn(min = BlumenSpace.RowHeight)
-                .clickable(role = Role.Button, onClick = onClick)
-                .padding(vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            // Material list rhythm: a 24 dp icon slot, 16 dp to the label, same start on every row.
-            Box(Modifier.width(24.dp), contentAlignment = Alignment.Center) { leading() }
-            Column(Modifier.weight(1f)) {
-                Text(headline, style = MaterialTheme.typography.titleMedium)
-                supporting?.let {
-                    Text(it, style = MaterialTheme.typography.bodyMedium, color = BlumenColors.InkMuted)
-                }
-            }
-            Icon(
-                Icons.AutoMirrored.Outlined.KeyboardArrowRight,
-                contentDescription = null,
-                tint = BlumenColors.InkMuted,
-                // The glyph sits inset in its 24 dp box; shift it so its tip meets the right edge.
-                modifier = Modifier.offset(x = 8.dp),
-            )
-        }
-        HorizontalDivider(color = BlumenColors.Rule)
-    }
-}
-
-@Composable
-private fun RowIcon(icon: ImageVector) {
-    Icon(icon, contentDescription = null, modifier = Modifier.size(22.dp).clearAndSetSemantics { })
-}
 
 @Preview(widthDp = 390, heightDp = 760, name = "Typical")
 @Composable
