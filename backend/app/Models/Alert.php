@@ -34,8 +34,13 @@ class Alert extends Model
         'ended_at',
     ];
 
-    /** Never serialise coordinates (API responses, logs, exports). */
-    protected $hidden = ['latitude', 'longitude'];
+    protected $attributes = [
+        'phones_reached' => 0,
+        'responders_count' => 0,
+    ];
+
+    /** Never serialise coordinates or the control token hash (API responses, logs, exports). */
+    protected $hidden = ['latitude', 'longitude', 'control_token_hash'];
 
     protected function casts(): array
     {
@@ -73,6 +78,28 @@ class Alert extends Model
         $this->status = $as;
         $this->ended_at = now();
         $this->save();
+    }
+
+    /** Creates a fresh control token, stores its hash, and returns the plain token once. */
+    public function issueControlToken(): string
+    {
+        $token = Str::random(48);
+        $this->control_token_hash = hash('sha256', $token);
+
+        return $token;
+    }
+
+    public function controlTokenMatches(?string $token): bool
+    {
+        return filled($token)
+            && filled($this->control_token_hash)
+            && hash_equals($this->control_token_hash, hash('sha256', $token));
+    }
+
+    /** Active alerts with no update for this many minutes are expired (and lose their location). */
+    public function scopeStale(Builder $query, int $minutes): Builder
+    {
+        return $query->active()->where('updated_at', '<', now()->subMinutes($minutes));
     }
 
     public function hasLocation(): bool

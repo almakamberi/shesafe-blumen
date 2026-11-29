@@ -46,6 +46,31 @@ Tests use an in-memory SQLite database, so they also run with a local PHP 8.2+ (
   (model hook, plus a Postgres `CHECK` constraint). The admin never shows coordinates.
 - Alert red is used only for active alerts.
 
+## API for the Android app
+
+Base URL: `http://<this computer>:8080/api`. Send `Accept: application/json`. On a phone, use the
+computer's Wi-Fi address (the emulator can use `http://10.0.2.2:8080`), not `localhost`.
+
+| Call | Body | Returns |
+| --- | --- | --- |
+| `POST /login` | `email`, `password`, `device_name` | `token` for `Authorization: Bearer <token>` |
+| `POST /logout` | | Revokes this token |
+| `GET /user` | | `id`, `name`, `helper_opt_in`, `is_paused` |
+| `POST /alerts` | `sender_pseudonym`, `latitude`, `longitude`, optional `alert_uid` (UUID from the phone) and `phones_reached` | 201, the alert, and a one-off `control_token` |
+| `PATCH /alerts/{alert_uid}` | any of `phones_reached`, `responders_count`, `latitude` + `longitude` | The alert. Counts only go up. 409 once ended |
+| `POST /alerts/{alert_uid}/end` | | The alert, `status: ended`. Deletes the location. Safe to repeat |
+
+- Changing an alert needs the header `X-Alert-Token: <control_token>`, so only the phone that sent it
+  can update or end it (403 otherwise). Keep the token only for the life of the alert.
+- Responses never include coordinates; `location_stored` says whether one is held.
+- The alert is not linked to the signed-in account. The token only proves a real app user is sending.
+- An active alert with no update for `ALERT_EXPIRE_MINUTES` (default 60) is marked expired and its
+  location deleted. The `scheduler` service in docker compose runs this every minute, so the phone
+  should send an update at least that often while the alert is live.
+- Demo users (`demo.user…@example.test` in Users) sign in with the factory password `password`.
+- The alert itself still goes phone to phone. If the server can't be reached, the nearby alert is
+  unaffected; the app can retry the report later.
+
 ## Configuration
 
 - `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`: the admin login created by `db:seed`. The values in
