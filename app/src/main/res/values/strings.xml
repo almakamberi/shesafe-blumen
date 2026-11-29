@@ -163,4 +163,43 @@
     <string name="pin_save">Save PIN</string>
 
     <string name="placeholder_next">%1$s is coming next</string>
+
+    <!-- Safe online -->
+    <string name="online_entry">Safe online</string>
+    <string name="online_entry_desc">Privacy check-up, reporting, tell your circles</string>
+    <string name="online_back">Back</string>
+    <string name="online_tell_title">Tell my circles</string>
+    <string name="online_tell_desc">A quiet message that you\'re dealing with harassment online. No location is shared.</string>
+    <string name="online_tell_button">I\'m being harassed online</string>
+    <string name="online_tell_preview">%1$s is dealing with harassment online and would like you to check in. No location is shared.</string>
+    <string name="online_tell_send">Send to my circles</string>
+    <string name="online_tell_none">Choose at least one circle.</string>
+    <string name="online_tell_sent">Sent to %1$s</string>
+    <string name="online_check_title">Privacy check-up</string>
+    <string name="online_check_progress">%1$s of %2$s done</string>
+    <string name="online_check_open">Open settings</string>
+    <string name="online_check_open_account">Open account security</string>
+    <string name="online_check_done">Mark as done</string>
+    <string name="online_check_undo">Mark as not done</string>
+    <string name="check_location_t">Location sharing</string>
+    <string name="check_location_d">See who can see where you are: Google Maps location sharing, Find My Device and family-locator apps. Stop anything you didn\'t choose.</string>
+    <string name="check_profiles_t">Private profiles</string>
+    <string name="check_profiles_d">Make your social accounts private and turn off location tags on posts and stories.</string>
+    <string name="check_photos_t">Location in photos</string>
+    <string name="check_photos_d">Turn off location tags in your camera app, so photos you share don\'t reveal where you live.</string>
+    <string name="check_passwords_t">Strong, different passwords</string>
+    <string name="check_passwords_d">Use a different password for your email and each social account. A password manager can remember them for you.</string>
+    <string name="check_twostep_t">Two-step sign-in</string>
+    <string name="check_twostep_d">Turn on two-step verification for your email and social accounts, so a password alone can\'t open them.</string>
+    <string name="check_devices_t">Signed-in devices</string>
+    <string name="check_devices_d">Check which phones and computers are signed in to your accounts, and sign out any you don\'t recognise.</string>
+    <string name="check_spyware_t">Apps that can watch you</string>
+    <string name="check_spyware_d">Look for apps you didn\'t install that have Accessibility or device admin access. Spyware often hides there.</string>
+    <string name="check_lockscreen_t">Lock screen</string>
+    <string name="check_lockscreen_d">Use a PIN or fingerprint, and hide message content on the lock screen.</string>
+    <string name="online_report_title">Report &amp; get help</string>
+    <string name="online_report_steps">1. Take screenshots first, with the date and the account name visible.\n2. Open the post, message or profile and tap the menu (⋯ or the person\'s name).\n3. Choose Report and follow the steps.\n4. Block or restrict the account.</string>
+    <string name="online_report_help">Open %1$s help</string>
+    <string name="online_report_mentor">Talk to a mentor about online harassment</string>
+    <string name="online_report_danger">If you\'re in danger, call 112.</string>
 </resources>

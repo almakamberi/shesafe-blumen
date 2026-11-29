@@ -41,6 +41,13 @@ object Prefs {
         prefs(ctx).edit().apply { if (token == null) remove(KEY_API_TOKEN) else putString(KEY_API_TOKEN, token) }.apply()
     }
 
+    /** Privacy check-up steps she has marked done (ids only). */
+    fun checksDone(ctx: Context): Set<String> = prefs(ctx).getStringSet("checks_done", emptySet()) ?: emptySet()
+
+    fun setChecksDone(ctx: Context, ids: Set<String>) {
+        prefs(ctx).edit().putStringSet("checks_done", ids).apply()
+    }
+
     fun disguised(ctx: Context) = prefs(ctx).getBoolean(KEY_DISGUISE, false)
 
     /**

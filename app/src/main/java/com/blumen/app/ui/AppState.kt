@@ -46,6 +46,17 @@ class AppState(private val context: Context) {
 
     fun checkPin(pin: String) = Prefs.checkPin(context, pin)
 
+    /** Privacy check-up progress, kept on the phone. */
+    val checksDone = mutableStateListOf<String>().apply { addAll(Prefs.checksDone(context)) }
+
+    fun toggleCheck(id: String) {
+        if (id in checksDone) checksDone.remove(id) else checksDone.add(id)
+        Prefs.setChecksDone(context, checksDone.toSet())
+    }
+
+    /** DEMO: circles told about online harassment (no messaging backend yet). */
+    var onlineSentTo by mutableStateOf<String?>(null)
+
     fun changeDisguise(on: Boolean) {
         Prefs.setDisguised(context, on)
         disguised = on

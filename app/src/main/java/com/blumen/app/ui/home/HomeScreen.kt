@@ -1,6 +1,7 @@
 package com.blumen.app.ui.home
 
 import androidx.compose.foundation.background
+import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -78,6 +79,7 @@ fun HomeScreen(
     onOpenSession: () -> Unit,
     onWalkMeHome: () -> Unit,
     onFakeCall: () -> Unit,
+    onSafeOnline: () -> Unit = {},
     contentPadding: PaddingValues = PaddingValues(),
 ) {
     Column(
@@ -126,6 +128,12 @@ fun HomeScreen(
                 headline = stringResource(R.string.home_walk),
                 leading = { RowIcon(Icons.AutoMirrored.Outlined.DirectionsWalk) },
                 onClick = onWalkMeHome,
+            )
+            ListRow(
+                headline = stringResource(R.string.online_entry),
+                supporting = AnnotatedString(stringResource(R.string.online_entry_desc)),
+                leading = { RowIcon(Icons.Outlined.Shield) },
+                onClick = onSafeOnline,
             )
             ListRow(
                 headline = stringResource(R.string.home_fake_call),

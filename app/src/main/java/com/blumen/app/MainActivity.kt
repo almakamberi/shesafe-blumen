@@ -1,6 +1,7 @@
 package com.blumen.app
 
 import android.content.Intent
+import com.blumen.app.ui.online.OnlineScreen
 import android.content.Context
 import androidx.annotation.StringRes
 import androidx.compose.ui.res.stringResource
@@ -94,6 +95,7 @@ private fun BlumenApp(demo: String? = null, startTab: String? = null) {
         mutableStateOf(Tab.entries.firstOrNull { it.name.equals(startTab, ignoreCase = true) } ?: Tab.Home)
     }
     val alert = remember { AlertState() }
+    var online by rememberSaveable { mutableStateOf(false) }
 
     // The team's log copy of the alert follows the counts. AlertReporter never blocks or
     // shows anything: the nearby alert does not wait for, or depend on, the server.
@@ -158,7 +160,13 @@ private fun BlumenApp(demo: String? = null, startTab: String? = null) {
         },
     ) { padding ->
         when (tab) {
-            Tab.Home -> HomeScreen(
+            Tab.Home -> if (online) OnlineScreen(
+                app = app,
+                firstName = base.firstName,
+                onBack = { online = false },
+                onOpenMentors = { online = false; tab = Tab.Mentors },
+                contentPadding = padding,
+            ) else HomeScreen(
                 state = base.copy(helping = app.helping, discreet = app.discreet),
                 onSendAlert = { alert.start() },
                 onTogglePause = { app.helping = !app.helping },
@@ -166,6 +174,7 @@ private fun BlumenApp(demo: String? = null, startTab: String? = null) {
                 onOpenSession = { tab = Tab.Mentors },
                 onWalkMeHome = {},
                 onFakeCall = {},
+                onSafeOnline = { online = true },
                 contentPadding = padding,
             )
             Tab.Mentors -> MentorsScreen(app, padding)
